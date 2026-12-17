@@ -26,7 +26,13 @@ jobs:
             python3 scripts/prospectar.py --ciudad "$c" --limite 150 --salida "prospectos/$(date +%F)-$slug.csv" || echo "fallo en $c"
           done
           wc -l prospectos/*.csv || true
+      - name: Generar demos
+        run: python3 scripts/generar_demos.py prospectos/$(date +%F)-*.csv || true
       - name: Guardar resultados
         run: |
           git config user.name "Webcita bot"; git config user.email "noreply@anthropic.com"
-          git add prospectos/ && git commit -m "Prospectos $(date +%F)" && git push || echo "sin cambios"
+          git add prospectos/ demos/ && git commit -m "Prospectos $(date +%F)" && git push || echo "sin cambios"
+  desplegar:
+    needs: buscar
+    uses: ./.github/workflows/desplegar.yml
+    secrets: inherit
