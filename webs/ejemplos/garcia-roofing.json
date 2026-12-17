@@ -1,0 +1,9 @@
+{"nombre":"García Roofing & Remodeling","sector":"construccion","ciudad":"Houston, TX",
+ "telefono":"(713) 555-0142","whatsapp":"+17135550142","direccion":"Houston, TX",
+ "zona":"Houston, Pasadena, Katy y Sugar Land",
+ "lema_es":"Techos y remodelaciones con garantía","lema_en":"Roofing and remodeling you can trust",
+ "intro_es":"Más de 15 años arreglando techos en Houston. Presupuesto gratis en 24 horas.",
+ "intro_en":"Over 15 years fixing roofs in Houston. Free estimate within 24 hours.",
+ "servicios":[{"es":"Reparación de techos","en":"Roof repair","desc_es":"Goteras, tejas y daños por tormenta","desc_en":"Leaks, shingles and storm damage"},
+  {"es":"Techos nuevos","en":"New roofs"},{"es":"Remodelación de cocinas y baños","en":"Kitchen and bath remodeling"}],
+ "horario":["Lun–Sáb 7:00–18:00 / Mon–Sat 7am–6pm"]}
