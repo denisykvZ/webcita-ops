@@ -99,6 +99,7 @@ def main():
     ap.add_argument("--estado", default="")
     ap.add_argument("--limite", type=int, default=300)
     ap.add_argument("--salida", required=True)
+    ap.add_argument("--candidatos", help="CSV de overture.py; si se da, no se usa Overpass")
     ap.add_argument("--excluir", default="registro/exclusion.txt")
     a = ap.parse_args()
     try:
@@ -106,7 +107,11 @@ def main():
     except FileNotFoundError:
         excl = set()
     vistos, filas = set(), []
-    for sector, filtros in SECTORES.items():
+    if a.candidatos:
+        for r in csv.DictReader(open(a.candidatos, encoding="utf-8")):
+            if r["ciudad"] != a.ciudad or r["web"] in vistos: continue
+            vistos.add(r["web"]); r["nombre_hispano"] = r["nombre_hispano"] == "1"; filas.append(r)
+    for sector, filtros in ({} if a.candidatos else SECTORES).items():
         try:
             elems = overpass(a.ciudad, filtros)
         except Exception as e:
@@ -142,6 +147,9 @@ def main():
                        "nombre": f["nombre"], "web": f["url_final"], "email": emails[0], "telefono": f["telefono"],
                        "direccion": f["direccion"], "anticuada": f["anticuada"], "motivos": "; ".join(f["motivos"]),
                        "hispano_por": "nombre" if f["nombre_hispano"] else "texto", "estado": "nuevo"})
+    ok = [f for f in filas if not f["error"]]
+    print(f"embudo: analizadas {len(filas)}, sin error {len(ok)}, hispanas {sum(1 for f in ok if f['nombre_hispano'] or f['espanol'])}, "
+          f"con email {sum(1 for f in ok if f['emails'] or f['email_osm'])}, anticuadas>=40 {sum(1 for f in ok if f['anticuada']>=40)}", file=sys.stderr)
     salida.sort(key=lambda s: -s["anticuada"])
     salida = salida[: a.limite]
     os.makedirs(os.path.dirname(a.salida) or ".", exist_ok=True)

@@ -9,19 +9,35 @@ permissions:
   contents: write
 concurrency: prospectar
 jobs:
+  candidatos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb
+      - name: Extraer de Overture Maps
+        run: |
+          REL=$(curl -s "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&prefix=release/&delimiter=/" | grep -o "release/[0-9.-]*/" | sort | tail -1 | cut -d/ -f2)
+          echo "release $REL"
+          python3 scripts/overture.py --release "$REL" --salida candidatos.csv
+      - uses: actions/upload-artifact@v4
+        with: {name: candidatos, path: candidatos.csv}
   buscar:
+    needs: candidatos
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        ciudad: ["Houston", "San Antonio", "Dallas", "Phoenix", "Los Angeles", "Miami", "El Paso", "Austin"]
+        ciudad: ["Houston", "San Antonio", "Dallas", "Fort Worth", "Austin", "El Paso", "Phoenix", "Los Angeles", "San Diego", "Miami", "Chicago", "Denver"]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: candidatos}
       - name: Buscar y cualificar
         run: |
           slug=$(echo "${{ matrix.ciudad }}" | tr '[:upper:] ' '[:lower:]-')
-          timeout 35m python3 scripts/prospectar.py --ciudad "${{ matrix.ciudad }}" --limite 120 --salida "prospectos/$(date +%F)-$slug.csv" || echo "fallo"
+          timeout 35m python3 scripts/prospectar.py --ciudad "${{ matrix.ciudad }}" --limite 150 --candidatos candidatos.csv --salida "prospectos/$(date +%F)-$slug.csv" || echo "fallo"
           wc -l prospectos/*.csv || true
       - uses: actions/upload-artifact@v4
         with:
