@@ -1,0 +1,46 @@
+name: Desplegar webs
+on:
+  push:
+    branches: [main]
+    paths: ["sitio/**", "demos/**", ".github/workflows/desplegar.yml"]
+  workflow_dispatch:
+concurrency: desplegar
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: aeb92bcbd64244417c7c0c4f95bf1d04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear proyectos de Pages si no existen
+        run: |
+          for p in webcita webcita-demos; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$p")
+            if [ "$code" != "200" ]; then
+              curl -fsS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+                "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects" \
+                -d "{\"name\":\"$p\",\"production_branch\":\"main\"}" | jq '{success, errors}'
+            fi
+          done
+      - name: Publicar
+        run: |
+          npx --yes wrangler@4 pages deploy sitio --project-name webcita --branch main --commit-dirty=true
+          npx --yes wrangler@4 pages deploy demos --project-name webcita-demos --branch main --commit-dirty=true
+      - name: Dominios propios
+        run: |
+          add() { curl -sS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$1/domains" -d "{\"name\":\"$2\"}" | jq -c '{success, errors: [.errors[]?.message]}'; }
+          add webcita webcita.com
+          add webcita www.webcita.com
+          add webcita-demos demos.webcita.com
+      - name: Registros DNS de los dominios propios
+        run: |
+          Z=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=webcita.com" | jq -r '.result[0].id')
+          rec() { exists=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones/$Z/dns_records?name=$1" | jq '.result|length')
+            if [ "$exists" = "0" ]; then curl -fsS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+              "https://api.cloudflare.com/client/v4/zones/$Z/dns_records" -d "{\"type\":\"CNAME\",\"name\":\"$1\",\"content\":\"$2\",\"proxied\":true}" | jq -c '{success, errors}'; fi; }
+          rec webcita.com webcita.pages.dev
+          rec www.webcita.com webcita.pages.dev
+          rec demos.webcita.com webcita-demos.pages.dev
