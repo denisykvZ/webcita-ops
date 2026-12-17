@@ -5,9 +5,14 @@ detecta si el negocio es hispano y extrae su email público.
 Uso: python3 scripts/prospectar.py --ciudad "Houston" --limite 300 --salida prospectos/houston.csv
 Diseñado para correr en GitHub Actions (red abierta). Solo usa datos públicos de empresa.
 """
-import argparse, csv, json, re, sys, time, urllib.parse, urllib.request, ssl, datetime, concurrent.futures as cf
+import argparse, csv, json, os, re, socket, sys, time, urllib.parse, urllib.request, ssl, datetime, concurrent.futures as cf
 
-OVERPASS = "https://overpass-api.de/api/interpreter"
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+            "https://overpass.private.coffee/api/interpreter"]
+
+# Los runners de GitHub no tienen IPv6: forzamos IPv4 para evitar "Network is unreachable".
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda h, p, f=0, *a, **k: _gai(h, p, socket.AF_INET, *a, **k)
 UA = "Mozilla/5.0 (compatible; WebcitaBot/1.0; +https://webcita.com/privacidad.html)"
 
 SECTORES = {
@@ -32,9 +37,15 @@ EXCLUIR_EMAIL = re.compile(r"(example|sentry|wixpress|godaddy|domain|yourdomain|
 def overpass(ciudad, filtros):
     partes = "".join(f'nwr[{f}]["website"](area.a);' for f in filtros)
     q = f'[out:json][timeout:120];area["name"="{ciudad}"]["boundary"="administrative"]->.a;({partes});out tags center 2000;'
-    req = urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return json.load(r)["elements"]
+    ultimo = None
+    for url in OVERPASS:
+        try:
+            req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return json.load(r)["elements"]
+        except Exception as e:
+            ultimo = e; time.sleep(3)
+    raise ultimo
 
 def descargar(url):
     ctx = ssl.create_default_context()
@@ -133,6 +144,7 @@ def main():
                        "hispano_por": "nombre" if f["nombre_hispano"] else "texto", "estado": "nuevo"})
     salida.sort(key=lambda s: -s["anticuada"])
     salida = salida[: a.limite]
+    os.makedirs(os.path.dirname(a.salida) or ".", exist_ok=True)
     with open(a.salida, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(salida[0].keys()) if salida else ["fecha"])
         w.writeheader(); w.writerows(salida)
