@@ -1,0 +1,14 @@
+Asunto: Preparamos una web nueva para {nombre} (puede verla gratis)
+Hola, buenos días:
+
+Vi la página de {nombre} y nos tomamos la libertad de preparar una versión nueva, más moderna, que se ve bien en el celular y está en español e inglés:
+
+{demo}
+
+Tiene botones para llamar y escribir por WhatsApp con un toque, que es como la mayoría de los clientes contactan hoy.
+
+Si le gusta, la ponemos en su dominio en 48 horas por 39 dólares al mes (sin contrato, sin pago inicial; nosotros nos encargamos del hosting y de los cambios). Si no, no pasa nada: la demo es suya para mirarla.
+
+¿Le interesa que la publiquemos?
+
+{firma}

@@ -1,0 +1,12 @@
+Asunto: Re
+Hola:
+
+Último mensaje sobre esto, prometido. La demo de {nombre} seguirá disponible unos días más aquí:
+
+{demo}
+
+Si en algún momento quiere renovar su página, responda a este correo y la tenemos lista en 48 horas.
+
+Que tenga un excelente día.
+
+{firma}

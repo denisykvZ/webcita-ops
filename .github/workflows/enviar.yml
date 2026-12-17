@@ -1,0 +1,23 @@
+name: Enviar correos
+on:
+  schedule:
+    - cron: "17 14 * * 1-5"   # 9:17 en Texas, días laborables
+  workflow_dispatch:
+    inputs:
+      por_buzon: {description: "Máximo por buzón hoy", default: "40"}
+permissions:
+  contents: write
+concurrency: enviar
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/enviar.py --por-buzon "${{ inputs.por_buzon || 40 }}"
+        env:
+          BUZONES: ${{ secrets.BUZONES }}
+          DIRECCION_POSTAL: ${{ secrets.DIRECCION_POSTAL }}
+      - run: |
+          git config user.name "Webcita bot"; git config user.email "noreply@anthropic.com"
+          git add registro/ && git commit -m "Envíos $(date +%F)" && git pull --rebase -q && git push || echo "sin cambios"

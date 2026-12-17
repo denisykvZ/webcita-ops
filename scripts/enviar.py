@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Envía la secuencia de correo en frío (1 primer contacto + 2 seguimientos) a los prospectos con demo.
+
+Credenciales SOLO por variables de entorno (secretos de GitHub Actions):
+  BUZONES   JSON: [{"usuario":"denis@holawebcita.com","clave":"...","host":"smtppro.zoho.eu","puerto":465,
+                    "imap":"imappro.zoho.eu","nombre":"Equipo Webcita"}, ...]
+  DIRECCION_POSTAL   dirección física obligatoria por CAN-SPAM.
+Límites: --por-buzon (por defecto 40/día), solo de lunes a viernes, pausa aleatoria entre envíos.
+Estado en registro/envios.csv; bajas en registro/exclusion.txt (se leen también por IMAP).
+"""
+import argparse, csv, datetime as dt, email.utils, glob, imaplib, json, os, random, re, smtplib, ssl, sys, time
+from email.message import EmailMessage
+from email.header import decode_header
+
+ENVIOS = "registro/envios.csv"; EXCL = "registro/exclusion.txt"
+CAMPOS = ["email", "nombre", "demo", "buzon", "paso", "fecha", "message_id"]
+ESPERA = {1: 3, 2: 5}  # días tras el paso anterior para el paso 2 y 3
+BAJA = re.compile(r"\b(baja|unsubscribe|remove|stop|no me interesa|not interested|no gracias)\b", re.I)
+
+def cargar(path):
+    return list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
+
+def plantilla(paso, p, firma):
+    txt = open(f"plantillas/paso{paso}.txt", encoding="utf-8").read()
+    asunto, cuerpo = txt.split("\n", 1)
+    datos = {"nombre": p["nombre"], "demo": p["demo"], "web": p.get("web", ""), "firma": firma}
+    return asunto.replace("Asunto: ", "").format(**datos).strip(), cuerpo.format(**datos).strip()
+
+def leer_bajas(buzones, excl):
+    """Marca como baja a quien responda pidiéndola o rebote."""
+    nuevas = set()
+    for b in buzones:
+        try:
+            m = imaplib.IMAP4_SSL(b["imap"]); m.login(b["usuario"], b["clave"]); m.select("INBOX")
+            _, ids = m.search(None, "UNSEEN")
+            for i in ids[0].split():
+                _, d = m.fetch(i, "(BODY.PEEK[])")
+                msg = email.message_from_bytes(d[0][1])
+                remit = email.utils.parseaddr(msg.get("From", ""))[1].lower()
+                asunto = "".join(t.decode(c or "utf-8", "replace") if isinstance(t, bytes) else t for t, c in decode_header(msg.get("Subject", "")))
+                cuerpo = ""
+                for part in msg.walk():
+                    if part.get_content_type() == "text/plain":
+                        cuerpo = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")[:2000]; break
+                if "mailer-daemon" in remit or "postmaster" in remit:
+                    for e in re.findall(r"[\w.+-]+@[\w.-]+\.\w+", cuerpo): nuevas.add(e.lower())
+                elif BAJA.search(asunto + " " + cuerpo[:400]):
+                    nuevas.add(remit)
+                else:
+                    print(f"RESPUESTA de {remit}: {asunto}")  # aparece en el resumen del workflow
+            m.logout()
+        except Exception as e:
+            print(f"[aviso] IMAP {b['usuario']}: {e}", file=sys.stderr)
+    nuevas -= excl
+    if nuevas:
+        with open(EXCL, "a") as f: f.writelines(e + "\n" for e in sorted(nuevas))
+    return excl | nuevas
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--por-buzon", type=int, default=40)
+    ap.add_argument("--simular", action="store_true"); a = ap.parse_args()
+    buzones = json.loads(os.environ.get("BUZONES", "[]"))
+    postal = os.environ.get("DIRECCION_POSTAL", "")
+    if not a.simular and (not buzones or not postal):
+        print("Faltan BUZONES o DIRECCION_POSTAL: no se envía nada."); return
+    if not a.simular and dt.date.today().weekday() >= 5:
+        print("Fin de semana: no se envía."); return
+    if a.simular and not buzones:
+        buzones = [{"usuario": "prueba@holawebcita.com", "nombre": "Equipo Webcita"}]
+    excl = {l.strip().lower() for l in open(EXCL) if l.strip()} if os.path.exists(EXCL) else set()
+    if not a.simular: excl = leer_bajas(buzones, excl)
+
+    envios = cargar(ENVIOS); hoy = dt.date.today()
+    ultimo = {}
+    for e in envios: ultimo[e["email"]] = e
+    prospectos = {}
+    for f in sorted(glob.glob("prospectos/*.csv")):
+        for p in cargar(f):
+            if p.get("demo") and p.get("email"): prospectos.setdefault(p["email"].lower(), p)
+
+    cola = []
+    for mail, p in prospectos.items():
+        if mail in excl: continue
+        u = ultimo.get(mail)
+        if not u: cola.append((1, p, None))
+        elif int(u["paso"]) < 3 and (hoy - dt.date.fromisoformat(u["fecha"])).days >= ESPERA[int(u["paso"])]:
+            cola.append((int(u["paso"]) + 1, p, u))
+    cola.sort(key=lambda c: -c[0])  # primero los seguimientos
+    cuota = {b["usuario"]: a.por_buzon for b in buzones}
+    porusuario = {b["usuario"]: b for b in buzones}
+    conexiones = {}; nuevos = []
+    for paso, p, u in cola:
+        usuario = u["buzon"] if u else max(cuota, key=cuota.get)  # el seguimiento sale del mismo buzón
+        if cuota.get(usuario, 0) <= 0: continue
+        b = porusuario[usuario]
+        firma = f"{b['nombre']}\nWebcita · webcita.com\n{postal or '[dirección postal]'}\n\nSi no quiere recibir más correos, responda \"baja\" y no volveremos a escribirle."
+        asunto, cuerpo = plantilla(paso, p, firma)
+        if paso > 1 and not asunto.lower().startswith("re:"): asunto = "Re: " + plantilla(1, p, firma)[0]
+        msg = EmailMessage(); msg["From"] = email.utils.formataddr((b["nombre"], usuario)); msg["To"] = p["email"]
+        msg["Subject"] = asunto; msg["Date"] = email.utils.formatdate(localtime=True)
+        mid = email.utils.make_msgid(domain=usuario.split("@")[1]); msg["Message-ID"] = mid
+        if u: msg["In-Reply-To"] = msg["References"] = u["message_id"]
+        msg["List-Unsubscribe"] = f"<mailto:{usuario}?subject=baja>"
+        msg.set_content(cuerpo)
+        if a.simular:
+            print(f"--- [{usuario}] paso {paso} -> {p['email']}\nAsunto: {asunto}\n{cuerpo}\n")
+        else:
+            try:
+                if usuario not in conexiones:
+                    s = smtplib.SMTP_SSL(b["host"], int(b.get("puerto", 465)), context=ssl.create_default_context())
+                    s.login(usuario, b["clave"]); conexiones[usuario] = s
+                conexiones[usuario].send_message(msg)
+            except Exception as e:
+                print(f"[aviso] envío a {p['email']}: {e}", file=sys.stderr); cuota[usuario] = 0; continue
+            time.sleep(random.uniform(45, 120))
+        cuota[usuario] -= 1
+        nuevos.append({"email": p["email"].lower(), "nombre": p["nombre"], "demo": p["demo"], "buzon": usuario,
+                       "paso": paso, "fecha": hoy.isoformat(), "message_id": mid})
+    for s in conexiones.values():
+        try: s.quit()
+        except Exception: pass
+    if not a.simular and nuevos:
+        nuevo = not os.path.exists(ENVIOS)
+        with open(ENVIOS, "a", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=CAMPOS)
+            if nuevo: w.writeheader()
+            w.writerows(nuevos)
+    print(f"{len(nuevos)} correos {'simulados' if a.simular else 'enviados'}; cola restante {len(cola) - len(nuevos)}")
+
+if __name__ == "__main__":
+    main()
