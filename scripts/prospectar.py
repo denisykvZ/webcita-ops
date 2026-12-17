@@ -55,7 +55,19 @@ def descargar(url):
         html = r.read(800_000).decode("utf-8", "replace")
         return r.geturl(), html, time.time() - t0
 
-def analizar(url):
+GENERICAS = {"restaurant","restaurante","mexican","grill","cafe","taqueria","auto","repair","services","service","cleaning",
+    "construction","roofing","salon","beauty","hair","nails","barber","shop","company","landscaping","the","and","llc","inc"}
+APARCADO = re.compile(r"domain (is|may be) for sale|buy this domain|parked (free|domain)|this domain has expired|account suspended|coming soon", re.I)
+
+def coincide(nombre, html, url):
+    """La web debe ser del negocio: alguna palabra distintiva del nombre aparece en la página o en el dominio."""
+    texto = (html[:300_000] + " " + url).lower()
+    palabras = [w for w in re.findall(r"[a-záéíóúñü]{4,}", nombre.lower()) if w not in GENERICAS]
+    if not palabras:
+        palabras = [w for w in re.findall(r"[a-záéíóúñü]{4,}", nombre.lower())]
+    return any(w in texto for w in palabras)
+
+def analizar(url, nombre=""):
     """Devuelve dict con puntuación de 'web anticuada' (0-100, más alto = más anticuada) y emails."""
     res = {"url_final": "", "anticuada": 0, "motivos": [], "emails": [], "espanol": False, "error": ""}
     if not url.startswith("http"):
@@ -71,6 +83,10 @@ def analizar(url):
             res["error"] = type(e2).__name__
             return res
     res["url_final"] = final
+    if len(html) < 1500 or APARCADO.search(html[:50_000]):
+        res["error"] = "aparcada"; return res
+    if nombre and not coincide(nombre, html, final):
+        res["error"] = "no_coincide"; return res
     puntos = 0
     if final.startswith("http://"):
         puntos += 30; res["motivos"].append("sin HTTPS")
@@ -100,6 +116,7 @@ def main():
     ap.add_argument("--limite", type=int, default=300)
     ap.add_argument("--salida", required=True)
     ap.add_argument("--candidatos", help="CSV de overture.py; si se da, no se usa Overpass")
+    ap.add_argument("--analizar", type=int, default=0, help="webs a analizar (por defecto 3x límite)")
     ap.add_argument("--excluir", default="registro/exclusion.txt")
     a = ap.parse_args()
     try:
@@ -132,9 +149,9 @@ def main():
     print(f"{len(filas)} negocios con web en {a.ciudad}", file=sys.stderr)
     # priorizar nombres hispanos
     filas.sort(key=lambda f: not f["nombre_hispano"])
-    filas = filas[: a.limite * 3]
-    with cf.ThreadPoolExecutor(12) as ex:
-        for f, r in zip(filas, ex.map(lambda f: analizar(f["web"]), filas)):
+    filas = filas[: a.analizar or a.limite * 3]
+    with cf.ThreadPoolExecutor(24) as ex:
+        for f, r in zip(filas, ex.map(lambda f: analizar(f["web"], f["nombre"]), filas)):
             f.update(r)
     salida = []
     for f in filas:

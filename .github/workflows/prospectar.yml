@@ -37,12 +37,12 @@ jobs:
       - name: Buscar y cualificar
         run: |
           slug=$(echo "${{ matrix.ciudad }}" | tr '[:upper:] ' '[:lower:]-')
-          timeout 35m python3 scripts/prospectar.py --ciudad "${{ matrix.ciudad }}" --limite 150 --candidatos candidatos.csv --salida "prospectos/$(date +%F)-$slug.csv" || echo "fallo"
-          wc -l prospectos/*.csv || true
+          timeout 35m python3 scripts/prospectar.py --ciudad "${{ matrix.ciudad }}" --limite 300 --analizar 2500 --candidatos candidatos.csv --salida "prospectos/$(date +%F)-$slug.csv" || echo "fallo"
+          mkdir -p salida; cp "prospectos/$(date +%F)-$slug.csv" salida/ || true
       - uses: actions/upload-artifact@v4
         with:
           name: p-${{ strategy.job-index }}
-          path: prospectos/
+          path: salida/
           if-no-files-found: ignore
   juntar:
     needs: buscar
