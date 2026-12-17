@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "5 6 * * 1"   # cada lunes, prospectos nuevos para la semana
   push:
-    paths: [".github/workflows/prospectar.yml", "scripts/prospectar.py"]
+    paths: [".github/workflows/prospectar.yml", "scripts/prospectar.py", "scripts/overture.py"]
 permissions:
   contents: write
 concurrency: prospectar
