@@ -30,11 +30,12 @@ def main():
     ruta = f"s3://overturemaps-us-west-2/release/{a.release}/theme=places/type=place/*"
     filas = []
     for ciudad, (x1, y1, x2, y2) in METROS.items():
-        q = f"""SELECT names.primary, categories.primary, websites[1], phones[1], emails[1],
+        q = f"""SELECT names.primary, concat_ws(' ', taxonomy.primary, basic_category, array_to_string(taxonomy.hierarchy, ' ')), websites[1], phones[1], emails[1],
                        addresses[1].freeform, addresses[1].locality, addresses[1].region
                 FROM read_parquet('{ruta}', hive_partitioning=1)
                 WHERE bbox.xmin > {x1} AND bbox.xmax < {x2} AND bbox.ymin > {y1} AND bbox.ymax < {y2}
-                  AND websites IS NOT NULL AND len(websites) > 0 AND categories.primary IS NOT NULL"""
+                  AND websites IS NOT NULL AND len(websites) > 0 AND (taxonomy.primary IS NOT NULL OR basic_category IS NOT NULL)
+                  AND coalesce(operating_status, 'open') = 'open'"""
         n = 0
         for nombre, cat, web, tel, mail, calle, loc, reg in c.sql(q).fetchall():
             if not nombre or not web: continue
