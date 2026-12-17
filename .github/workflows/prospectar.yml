@@ -1,10 +1,8 @@
 name: Prospectar
 on:
   workflow_dispatch:
-    inputs:
-      ciudades:
-        description: "Ciudades separadas por coma"
-        default: "Houston,San Antonio,Dallas,Phoenix,Los Angeles,Miami"
+  schedule:
+    - cron: "5 6 * * 1"   # cada lunes, prospectos nuevos para la semana
   push:
     paths: [".github/workflows/prospectar.yml", "scripts/prospectar.py"]
 permissions:
@@ -13,26 +11,39 @@ concurrency: prospectar
 jobs:
   buscar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        ciudad: ["Houston", "San Antonio", "Dallas", "Phoenix", "Los Angeles", "Miami", "El Paso", "Austin"]
     steps:
       - uses: actions/checkout@v4
       - name: Buscar y cualificar
         run: |
-          CIUDADES="${{ github.event.inputs.ciudades }}"
-          [ -z "$CIUDADES" ] && CIUDADES="Houston,San Antonio,Dallas,Phoenix,Los Angeles,Miami"
-          IFS=',' read -ra C <<< "$CIUDADES"
-          for c in "${C[@]}"; do
-            slug=$(echo "$c" | tr '[:upper:] ' '[:lower:]-')
-            python3 scripts/prospectar.py --ciudad "$c" --limite 150 --salida "prospectos/$(date +%F)-$slug.csv" || echo "fallo en $c"
-          done
+          slug=$(echo "${{ matrix.ciudad }}" | tr '[:upper:] ' '[:lower:]-')
+          timeout 35m python3 scripts/prospectar.py --ciudad "${{ matrix.ciudad }}" --limite 120 --salida "prospectos/$(date +%F)-$slug.csv" || echo "fallo"
           wc -l prospectos/*.csv || true
-      - name: Generar demos
-        run: python3 scripts/generar_demos.py prospectos/$(date +%F)-*.csv || true
-      - name: Guardar resultados
-        run: |
-          git config user.name "Webcita bot"; git config user.email "noreply@anthropic.com"
-          git add prospectos/ demos/ && git commit -m "Prospectos $(date +%F)" && git push || echo "sin cambios"
-  desplegar:
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p-${{ strategy.job-index }}
+          path: prospectos/
+          if-no-files-found: ignore
+  juntar:
     needs: buscar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: nuevos, pattern: "p-*", merge-multiple: true}
+      - name: Generar demos y guardar
+        run: |
+          mkdir -p prospectos; cp nuevos/*.csv prospectos/ 2>/dev/null || true
+          for f in prospectos/$(date +%F)-*.csv; do [ -f "$f" ] && echo "$f $(($(wc -l <"$f")-1))"; done
+          python3 scripts/generar_demos.py prospectos/$(date +%F)-*.csv || true
+          git config user.name "Webcita bot"; git config user.email "noreply@anthropic.com"
+          git add prospectos/ demos/ && git commit -m "Prospectos $(date +%F)" && git pull --rebase -q && git push || echo "sin cambios"
+  desplegar:
+    needs: juntar
     uses: ./.github/workflows/desplegar.yml
     secrets: inherit

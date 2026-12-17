@@ -36,12 +36,12 @@ EXCLUIR_EMAIL = re.compile(r"(example|sentry|wixpress|godaddy|domain|yourdomain|
 
 def overpass(ciudad, filtros):
     partes = "".join(f'nwr[{f}]["website"](area.a);' for f in filtros)
-    q = f'[out:json][timeout:120];area["name"="{ciudad}"]["boundary"="administrative"]->.a;({partes});out tags center 2000;'
+    q = f'[out:json][timeout:90];area["name"="{ciudad}"]["boundary"="administrative"]->.a;({partes});out tags center 2000;'
     ultimo = None
     for url in OVERPASS:
         try:
             req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=100) as r:
                 return json.load(r)["elements"]
         except Exception as e:
             ultimo = e; time.sleep(3)
