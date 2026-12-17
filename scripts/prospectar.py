@@ -25,11 +25,17 @@ SECTORES = {
 }
 
 PALABRAS_HISPANAS = re.compile(r"\b(taquer[ií]a|panader[ií]a|carnicer[ií]a|tortiller[ií]a|pupuser[ií]a|paleter[ií]a|"
-    r"construcci[oó]n|jardiner[ií]a|limpieza|hermanos|servicios|el |la |los |las |don |do[ñn]a |mi |"
+    r"construcci[oó]n|jardiner[ií]a|limpieza|hermanos|servicios|el |la |los |las |don |do[ñn]a |"
     r"mexican|latino|hispan|cubano|salvadore|guatemal|hondure|colombian|venezolan|peruan|"
     r"garc[ií]a|rodr[ií]guez|mart[ií]nez|hern[aá]ndez|l[oó]pez|gonz[aá]lez|p[eé]rez|s[aá]nchez|ram[ií]rez|torres|flores|"
     r"rivera|g[oó]mez|d[ií]az|reyes|morales|cruz|ortiz|guti[eé]rrez|ch[aá]vez|ramos|ruiz|alvarez|mendoza|castillo|jim[eé]nez|"
     r"vasquez|v[aá]zquez|moreno|romero|herrera|medina|aguilar|garza|castro|vargas|guzm[aá]n|salazar|rojas|delgado|soto)\b", re.I)
+LUGARES = re.compile(r"\b(el paso|el cajon|el monte|la marque|la jolla|la mesa|la habra|la puente|la porte|los angeles|las vegas|las colinas|los gatos|la grange|la vista)\b", re.I)
+CADENAS = re.compile(r"\b(honda|toyota|nissan|ford|chevrolet|chevy|volkswagen|volvo|mercedes|bmw|audi|lexus|kia|hyundai|mini|land rover|jaguar|porsche|subaru|mazda|jeep|dodge|chrysler|buick|gmc|cadillac|acura|infiniti|rental cars?|hertz|enterprise|avis|budget|airport)\b", re.I)
+
+def es_hispano(nombre):
+    return bool(PALABRAS_HISPANAS.search(LUGARES.sub(" ", nombre))) and not CADENAS.search(nombre)
+
 SPANISH_TEXT = re.compile(r"\b(nosotros|servicios|cont[aá]ctenos|cotizaci[oó]n|llame|hablamos espa[ñn]ol|se habla espa[ñn]ol|gratis|horario)\b", re.I)
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 EXCLUIR_EMAIL = re.compile(r"(example|sentry|wixpress|godaddy|domain|yourdomain|email\.com|\.png|\.jpg|\.gif|\.webp|noreply|no-reply)", re.I)
@@ -58,6 +64,14 @@ def descargar(url):
 GENERICAS = {"restaurant","restaurante","mexican","grill","cafe","taqueria","auto","repair","services","service","cleaning",
     "construction","roofing","salon","beauty","hair","nails","barber","shop","company","landscaping","the","and","llc","inc"}
 APARCADO = re.compile(r"domain (is|may be) for sale|buy this domain|parked (free|domain)|this domain has expired|account suspended|coming soon", re.I)
+
+WEB_MALA = re.compile(r"(google\.|facebook\.|instagram\.|youtube\.|youtu\.be|tiktok\.|wa\.me|foodbooking|menufy|clover\.com|\.mx(/|$)|yelp\.|linktr\.ee|doordash|ubereats|grubhub|toasttab|square\.site|\.pdf($|\?)|//ww\d+\.)", re.I)
+EMAIL_MALO = re.compile(r"(@(qq|163|126)\.com|\.mx|lithia\.com)$", re.I)
+
+def apto(f):
+    """Reglas finales: web propia y real, sin móvil (el argumento de venta principal), email utilizable."""
+    return (not WEB_MALA.search(f.get("url_final") or f.get("web", "")) and not WEB_MALA.search(f.get("web", ""))
+            and "no adaptada a móvil" in (f["motivos"] if isinstance(f["motivos"], str) else "; ".join(f["motivos"])))
 
 def coincide(nombre, html, url):
     """La web debe ser del negocio: alguna palabra distintiva del nombre aparece en la página o en el dominio."""
@@ -144,10 +158,15 @@ def main():
                           "telefono": t.get("phone") or t.get("contact:phone", ""),
                           "direccion": " ".join(x for x in [t.get("addr:housenumber",""), t.get("addr:street",""), t.get("addr:city", a.ciudad), t.get("addr:state", a.estado)] if x),
                           "email_osm": t.get("email") or t.get("contact:email", ""),
-                          "nombre_hispano": bool(PALABRAS_HISPANAS.search(nombre))})
+                          "nombre_hispano": es_hispano(nombre)})
         time.sleep(5)  # cortesía con Overpass
     print(f"{len(filas)} negocios con web en {a.ciudad}", file=sys.stderr)
     # priorizar nombres hispanos
+    # muestra distinta cada semana: barajar con la fecha y saltar webs ya prospectadas
+    import random, glob as _g
+    ya = {r.get("web") for fp in _g.glob("prospectos/*.csv") for r in csv.DictReader(open(fp, encoding="utf-8"))}
+    filas = [f for f in filas if f["web"] not in ya]
+    random.Random(datetime.date.today().isoformat()).shuffle(filas)
     filas.sort(key=lambda f: not f["nombre_hispano"])
     filas = filas[: a.analizar or a.limite * 3]
     with cf.ThreadPoolExecutor(24) as ex:
@@ -156,7 +175,8 @@ def main():
     salida = []
     for f in filas:
         emails = [e for e in ([f["email_osm"]] if f["email_osm"] else []) + f["emails"] if e and e.lower() not in excl]
-        if f["error"] or not emails or f["anticuada"] < 40:
+        emails = [e for e in emails if not EMAIL_MALO.search(e)]
+        if f["error"] or not emails or f["anticuada"] < 40 or not apto(f):
             continue
         if not (f["nombre_hispano"] or f["espanol"]):
             continue

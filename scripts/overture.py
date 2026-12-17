@@ -4,7 +4,7 @@ Salida CSV: ciudad, sector, nombre, web, telefono, direccion, email_osm, nombre_
 """
 import argparse, csv, re, sys, duckdb
 sys.path.insert(0, "scripts")
-from prospectar import PALABRAS_HISPANAS
+from prospectar import es_hispano, CADENAS
 
 METROS = {  # xmin, ymin, xmax, ymax
     "Houston": (-95.9, 29.4, -95.0, 30.2), "San Antonio": (-98.8, 29.2, -98.2, 29.7),
@@ -35,13 +35,15 @@ def main():
                 FROM read_parquet('{ruta}', hive_partitioning=1)
                 WHERE bbox.xmin > {x1} AND bbox.xmax < {x2} AND bbox.ymin > {y1} AND bbox.ymax < {y2}
                   AND websites IS NOT NULL AND len(websites) > 0 AND (taxonomy.primary IS NOT NULL OR basic_category IS NOT NULL)
-                  AND coalesce(operating_status, 'open') = 'open'"""
+                  AND coalesce(operating_status, 'open') = 'open'
+                  AND brand.wikidata IS NULL AND coalesce(addresses[1].country, 'US') = 'US'"""
         n = 0
         for nombre, cat, web, tel, mail, calle, loc, reg in c.sql(q).fetchall():
             if not nombre or not web: continue
             sector = next((s for s, rx in SECTOR if re.search(rx, cat)), None)
             if not sector: continue
-            hisp = bool(PALABRAS_HISPANAS.search(nombre)) or bool(re.search(r"mexican|latin|cuban|salvador|peruvian|colombian", cat))
+            if CADENAS.search(nombre): continue
+            hisp = es_hispano(nombre) or bool(re.search(r"mexican|latin|cuban|salvador|peruvian|colombian", cat))
             filas.append({"ciudad": ciudad, "sector": sector, "nombre": nombre, "web": web, "telefono": tel or "",
                           "direccion": " ".join(x for x in [calle, loc, reg] if x), "email_osm": mail or "",
                           "nombre_hispano": int(hisp)}); n += 1
