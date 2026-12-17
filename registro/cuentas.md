@@ -8,3 +8,6 @@ Todos a nombre o bajo control de Denis. Sin credenciales en este archivo.
 | 2026-12-17 | Cloudflare (cuenta aeb92bcb…) | Registrador, DNS, Pages, Workers | Denis | 0 € |
 | 2026-12-17 | Token API Cloudflare `webcita-claude` | Automatización (DNS edit, Zone read, Pages/Workers edit) | Denis; guardado solo como secreto cifrado de GitHub Actions `CLOUDFLARE_API_TOKEN` | 0 € |
 | 2026-12-17 | Claude in Chrome | Control del navegador de Denis | Denis | 0 € |
+| 2026-12-17 | Dominios webcita.com, holawebcita.com, tuwebcita.com | Marca y envío | Denis (Cloudflare Registrar, renovación automática) | 33,51 $ |
+| 2026-12-17 | Cloudflare Pages: proyectos `webcita` y `webcita-demos` | Web de la marca y demos | Denis | 0 € |
+| 2026-12-17 | Cloudflare Email Routing: hola@webcita.com → Gmail de Denis | Correo entrante | Denis | 0 € |

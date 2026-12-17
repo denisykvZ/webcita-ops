@@ -12,8 +12,13 @@ Días 1–3 del plan de 30 días: marca e infraestructura.
 - Cuenta de Cloudflare creada; token de API creado y guardado como secreto de GitHub Actions (verificado con el workflow `Comprobar Cloudflare`).
 
 ## Bloqueos (esperando a Denis)
-- Pagar los 3 dominios en Cloudflare (33,51 $, carrito listo en el checkout).
 - Crear cuenta de Stripe.
+
+## Hecho hoy (tarde)
+- Dominios comprados (33,51 $).
+- Web de la marca publicada en webcita.pages.dev (dominio webcita.com en activación) con despliegue automático desde `sitio/`.
+- Demos en webcita-demos.pages.dev / demos.webcita.com desde `demos/`.
+- hola@webcita.com reenvía al Gmail de Denis.
 
 ## Próximas acciones
 1. Marca elegida: Webcita. Dominios libres comprobados.
