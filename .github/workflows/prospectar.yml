@@ -1,0 +1,32 @@
+name: Prospectar
+on:
+  workflow_dispatch:
+    inputs:
+      ciudades:
+        description: "Ciudades separadas por coma"
+        default: "Houston,San Antonio,Dallas,Phoenix,Los Angeles,Miami"
+  push:
+    paths: [".github/workflows/prospectar.yml", "scripts/prospectar.py"]
+permissions:
+  contents: write
+concurrency: prospectar
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar y cualificar
+        run: |
+          CIUDADES="${{ github.event.inputs.ciudades }}"
+          [ -z "$CIUDADES" ] && CIUDADES="Houston,San Antonio,Dallas,Phoenix,Los Angeles,Miami"
+          IFS=',' read -ra C <<< "$CIUDADES"
+          for c in "${C[@]}"; do
+            slug=$(echo "$c" | tr '[:upper:] ' '[:lower:]-')
+            python3 scripts/prospectar.py --ciudad "$c" --limite 150 --salida "prospectos/$(date +%F)-$slug.csv" || echo "fallo en $c"
+          done
+          wc -l prospectos/*.csv || true
+      - name: Guardar resultados
+        run: |
+          git config user.name "Webcita bot"; git config user.email "noreply@anthropic.com"
+          git add prospectos/ && git commit -m "Prospectos $(date +%F)" && git push || echo "sin cambios"

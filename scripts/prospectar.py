@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Busca negocios locales en OpenStreetMap con web propia, puntúa si su web está anticuada,
+detecta si el negocio es hispano y extrae su email público.
+
+Uso: python3 scripts/prospectar.py --ciudad "Houston" --limite 300 --salida prospectos/houston.csv
+Diseñado para correr en GitHub Actions (red abierta). Solo usa datos públicos de empresa.
+"""
+import argparse, csv, json, re, sys, time, urllib.parse, urllib.request, ssl, datetime, concurrent.futures as cf
+
+OVERPASS = "https://overpass-api.de/api/interpreter"
+UA = "Mozilla/5.0 (compatible; WebcitaBot/1.0; +https://webcita.com/privacidad.html)"
+
+SECTORES = {
+    "construccion": ['craft~"roofer|carpenter|builder|plumber|electrician|painter|hvac|tiler|plasterer"', 'shop~"doityourself|hardware"'],
+    "jardineria": ['craft~"gardener"', 'shop~"garden_centre"'],
+    "limpieza": ['shop~"laundry|dry_cleaning"', 'office~"cleaning"', 'craft~"cleaning"'],
+    "taller": ['shop~"car_repair|tyres|car_parts"', 'craft~"car_repair"'],
+    "belleza": ['shop~"hairdresser|beauty|nails|barber"'],
+    "restaurante": ['amenity~"restaurant|fast_food|cafe"', 'shop~"bakery|butcher"'],
+}
+
+PALABRAS_HISPANAS = re.compile(r"\b(taquer[ií]a|panader[ií]a|carnicer[ií]a|tortiller[ií]a|pupuser[ií]a|paleter[ií]a|"
+    r"construcci[oó]n|jardiner[ií]a|limpieza|hermanos|servicios|el |la |los |las |don |do[ñn]a |mi |"
+    r"mexican|latino|hispan|cubano|salvadore|guatemal|hondure|colombian|venezolan|peruan|"
+    r"garc[ií]a|rodr[ií]guez|mart[ií]nez|hern[aá]ndez|l[oó]pez|gonz[aá]lez|p[eé]rez|s[aá]nchez|ram[ií]rez|torres|flores|"
+    r"rivera|g[oó]mez|d[ií]az|reyes|morales|cruz|ortiz|guti[eé]rrez|ch[aá]vez|ramos|ruiz|alvarez|mendoza|castillo|jim[eé]nez|"
+    r"vasquez|v[aá]zquez|moreno|romero|herrera|medina|aguilar|garza|castro|vargas|guzm[aá]n|salazar|rojas|delgado|soto)\b", re.I)
+SPANISH_TEXT = re.compile(r"\b(nosotros|servicios|cont[aá]ctenos|cotizaci[oó]n|llame|hablamos espa[ñn]ol|se habla espa[ñn]ol|gratis|horario)\b", re.I)
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+EXCLUIR_EMAIL = re.compile(r"(example|sentry|wixpress|godaddy|domain|yourdomain|email\.com|\.png|\.jpg|\.gif|\.webp|noreply|no-reply)", re.I)
+
+def overpass(ciudad, filtros):
+    partes = "".join(f'nwr[{f}]["website"](area.a);' for f in filtros)
+    q = f'[out:json][timeout:120];area["name"="{ciudad}"]["boundary"="administrative"]->.a;({partes});out tags center 2000;'
+    req = urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return json.load(r)["elements"]
+
+def descargar(url):
+    ctx = ssl.create_default_context()
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    t0 = time.time()
+    with urllib.request.urlopen(req, timeout=15, context=ctx) as r:
+        html = r.read(800_000).decode("utf-8", "replace")
+        return r.geturl(), html, time.time() - t0
+
+def analizar(url):
+    """Devuelve dict con puntuación de 'web anticuada' (0-100, más alto = más anticuada) y emails."""
+    res = {"url_final": "", "anticuada": 0, "motivos": [], "emails": [], "espanol": False, "error": ""}
+    if not url.startswith("http"):
+        url = "http://" + url
+    try:
+        final, html, segs = descargar(url)
+    except Exception as e:
+        # si falla https probar http y viceversa
+        try:
+            alt = url.replace("https://", "http://") if url.startswith("https") else url.replace("http://", "https://")
+            final, html, segs = descargar(alt)
+        except Exception as e2:
+            res["error"] = type(e2).__name__
+            return res
+    res["url_final"] = final
+    puntos = 0
+    if final.startswith("http://"):
+        puntos += 30; res["motivos"].append("sin HTTPS")
+    if 'name="viewport"' not in html.lower() and "name=viewport" not in html.lower():
+        puntos += 30; res["motivos"].append("no adaptada a móvil")
+    años = [int(a) for a in re.findall(r"(?:©|&copy;|copyright)\s*(?:\d{4}\s*[-–]\s*)?(20[0-2]\d)", html, re.I)]
+    if años and max(años) <= 2021:
+        puntos += 20; res["motivos"].append(f"copyright {max(años)}")
+    if segs > 4:
+        puntos += 10; res["motivos"].append(f"lenta ({segs:.0f}s)")
+    if "tel:" not in html.lower():
+        puntos += 10; res["motivos"].append("sin botón de llamada")
+    if re.search(r"(wix\.com|squarespace|godaddy website builder|weebly)", html, re.I):
+        res["motivos"].append("constructor DIY")
+    res["anticuada"] = min(puntos, 100)
+    emails = {e.lower().rstrip(".") for e in EMAIL.findall(html) if not EXCLUIR_EMAIL.search(e)}
+    # preferir emails del propio dominio o genéricos de contacto
+    dominio = urllib.parse.urlparse(final).netloc.replace("www.", "")
+    res["emails"] = sorted(emails, key=lambda e: (dominio not in e, len(e)))[:3]
+    res["espanol"] = bool(SPANISH_TEXT.search(html)) or 'lang="es' in html.lower()
+    return res
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ciudad", required=True)
+    ap.add_argument("--estado", default="")
+    ap.add_argument("--limite", type=int, default=300)
+    ap.add_argument("--salida", required=True)
+    ap.add_argument("--excluir", default="registro/exclusion.txt")
+    a = ap.parse_args()
+    try:
+        excl = {l.strip().lower() for l in open(a.excluir) if l.strip()}
+    except FileNotFoundError:
+        excl = set()
+    vistos, filas = set(), []
+    for sector, filtros in SECTORES.items():
+        try:
+            elems = overpass(a.ciudad, filtros)
+        except Exception as e:
+            print(f"[aviso] overpass {sector}: {e}", file=sys.stderr); continue
+        for el in elems:
+            t = el.get("tags", {})
+            web = t.get("website") or t.get("contact:website")
+            nombre = t.get("name")
+            if not web or not nombre or web in vistos:
+                continue
+            vistos.add(web)
+            filas.append({"sector": sector, "nombre": nombre, "web": web,
+                          "telefono": t.get("phone") or t.get("contact:phone", ""),
+                          "direccion": " ".join(x for x in [t.get("addr:housenumber",""), t.get("addr:street",""), t.get("addr:city", a.ciudad), t.get("addr:state", a.estado)] if x),
+                          "email_osm": t.get("email") or t.get("contact:email", ""),
+                          "nombre_hispano": bool(PALABRAS_HISPANAS.search(nombre))})
+        time.sleep(5)  # cortesía con Overpass
+    print(f"{len(filas)} negocios con web en {a.ciudad}", file=sys.stderr)
+    # priorizar nombres hispanos
+    filas.sort(key=lambda f: not f["nombre_hispano"])
+    filas = filas[: a.limite * 3]
+    with cf.ThreadPoolExecutor(12) as ex:
+        for f, r in zip(filas, ex.map(lambda f: analizar(f["web"]), filas)):
+            f.update(r)
+    salida = []
+    for f in filas:
+        emails = [e for e in ([f["email_osm"]] if f["email_osm"] else []) + f["emails"] if e and e.lower() not in excl]
+        if f["error"] or not emails or f["anticuada"] < 40:
+            continue
+        if not (f["nombre_hispano"] or f["espanol"]):
+            continue
+        salida.append({"fecha": datetime.date.today().isoformat(), "ciudad": a.ciudad, "sector": f["sector"],
+                       "nombre": f["nombre"], "web": f["url_final"], "email": emails[0], "telefono": f["telefono"],
+                       "direccion": f["direccion"], "anticuada": f["anticuada"], "motivos": "; ".join(f["motivos"]),
+                       "hispano_por": "nombre" if f["nombre_hispano"] else "texto", "estado": "nuevo"})
+    salida.sort(key=lambda s: -s["anticuada"])
+    salida = salida[: a.limite]
+    with open(a.salida, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(salida[0].keys()) if salida else ["fecha"])
+        w.writeheader(); w.writerows(salida)
+    print(f"{len(salida)} prospectos cualificados -> {a.salida}", file=sys.stderr)
+
+if __name__ == "__main__":
+    main()
