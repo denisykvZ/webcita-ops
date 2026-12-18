@@ -1,0 +1,7 @@
+[Unit]
+Description=Webcita: comprobar
+[Service]
+Type=oneshot
+User=webcita
+TimeoutStartSec=5m
+ExecStart=/home/webcita/webcita-ops/servidor/tarea.sh comprobar

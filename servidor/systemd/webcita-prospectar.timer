@@ -1,0 +1,7 @@
+[Unit]
+Description=Webcita: prospectar (programado)
+[Timer]
+OnCalendar=Mon *-*-* 06:05:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target

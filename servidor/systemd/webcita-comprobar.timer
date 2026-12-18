@@ -1,0 +1,7 @@
+[Unit]
+Description=Webcita: comprobar (programado)
+[Timer]
+OnCalendar=*-*-* 07:00:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target

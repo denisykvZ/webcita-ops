@@ -1,0 +1,7 @@
+[Unit]
+Description=Webcita: enviar
+[Service]
+Type=oneshot
+User=webcita
+TimeoutStartSec=3h
+ExecStart=/home/webcita/webcita-ops/servidor/tarea.sh enviar

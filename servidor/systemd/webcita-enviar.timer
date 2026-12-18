@@ -1,0 +1,7 @@
+[Unit]
+Description=Webcita: enviar (programado)
+[Timer]
+OnCalendar=Mon..Fri *-*-* 14:17:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target
