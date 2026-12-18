@@ -10,7 +10,7 @@ Credenciales SOLO por variables de entorno (secretos de GitHub Actions):
 Límites: --por-buzon (por defecto 40/día), solo de lunes a viernes, pausa aleatoria entre envíos.
 Estado en registro/envios.csv; bajas en registro/exclusion.txt (se leen también por IMAP).
 """
-import argparse, csv, datetime as dt, email.utils, glob, imaplib, json, os, random, re, smtplib, ssl, sys, time
+import argparse, urllib.request, csv, datetime as dt, email.utils, glob, imaplib, json, os, random, re, smtplib, ssl, sys, time
 from email.message import EmailMessage
 from email.header import decode_header
 
@@ -85,9 +85,20 @@ def main():
         for p in cargar(f):
             if p.get("demo") and p.get("email"): prospectos.setdefault(p["email"].lower(), p)
 
+    vivas = {}
+    def demo_viva(url):
+        # No se escribe a nadie cuya demo aún no esté publicada
+        if a.simular: return True
+        if url not in vivas:
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=15); vivas[url] = r.status == 200
+            except Exception: vivas[url] = False
+        return vivas[url]
+
     cola = []
     for mail, p in prospectos.items():
         if mail in excl: continue
+        if mail not in ultimo and not demo_viva(p["demo"]): continue
         u = ultimo.get(mail)
         if not u: cola.append((1, p, None))
         elif int(u["paso"]) < 3 and (hoy - dt.date.fromisoformat(u["fecha"])).days >= ESPERA[int(u["paso"])]:
