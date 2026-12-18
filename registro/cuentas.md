@@ -24,3 +24,9 @@ Todos a nombre o bajo control de Denis. Sin credenciales en este archivo.
 - webcita-demos-git: conectado a GitHub denisykvZ/webcita-ops (rama main, salida `demos`). Cada push publica solo. Dominio demos.webcita.com movido aquí.
 - webcita-demos (antiguo, subida directa): sin dominio, se puede borrar.
 - Zoho: equipo@holawebcita.com (admin) y equipo@tuwebcita.com, IMAP activado en ambos.
+
+## Stripe (18/12)
+- Cuenta de Denis. Activación real (datos personales, banco) pendiente hasta alta de autónomo.
+- Entorno de prueba acct_1UnQmnRcozVsqSYp: producto "Webcita - web bilingüe" (prod_VplKc2PnoK6MLH), 39 USD/mes y 390 USD/año.
+- Enlaces de prueba: mensual https://buy.stripe.com/test_9B64gB88RdwObAc70c0Ba00 · anual https://buy.stripe.com/test_28E14p74NeAS0VyfwI0Ba01
+- Al activar: copiar producto al modo real y crear los enlaces reales.
