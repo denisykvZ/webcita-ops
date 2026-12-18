@@ -32,3 +32,10 @@ Días 1–3 del plan de 30 días: marca e infraestructura.
 - Resultado primera tanda: **94 prospectos cualificados con demo** en demos.webcita.com. Cron semanal (lunes) saca una muestra nueva sin repetir.
 - Envío de correo listo (scripts/enviar.py + plantillas/ + cron laborables). Inactivo hasta tener secretos BUZONES y DIRECCION_POSTAL.
 - Pendiente de Denis: buzones Zoho (Mail Lite, ~24 $/año para 2), dirección postal (tarjeta enviada), cuenta Stripe.
+
+## 18/12/2026
+- GitHub desactivó Actions en la cuenta de Denis ("GitHub Actions is currently disabled for your account"). Sin correo explicativo. Todo lo automático pasa a un servidor Hetzner.
+- Servidor `webcita` creado (CPX02, Helsinki, 2.29.206.143, 6,64 €/mes). Instalador ejecutado por cloud-init.
+- Pendiente con Denis: resetear contraseña root (se expuso en el chat) y entrar en consola; añadir llave del servidor a GitHub; token Cloudflare nuevo en el servidor; Zoho; Stripe; dirección postal; repo privado (pendiente de su sí).
+- Nuevo: scripts/alta_cliente.py (demo -> web definitiva en Pages con dominio del cliente).
+- Prospectos limpios: 91 con demo.
