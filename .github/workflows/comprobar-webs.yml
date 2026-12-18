@@ -1,0 +1,18 @@
+name: Comprobar webs
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *"
+  push:
+    paths: [".github/workflows/comprobar-webs.yml"]
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          fallo=0
+          for u in https://webcita.com https://www.webcita.com https://demos.webcita.com/ https://webcita.pages.dev https://webcita.com/privacidad.html; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' -L -m 20 "$u"); echo "$u $c"; [ "$c" = 200 ] || fallo=1
+          done
+          d=$(curl -s -m 20 https://demos.webcita.com/ | head -c 200); echo "demos: $d"
+          exit $fallo
