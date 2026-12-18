@@ -34,7 +34,8 @@ LUGARES = re.compile(r"\b(el paso|el cajon|el monte|la marque|la jolla|la mesa|l
 CADENAS = re.compile(r"\b(honda|toyota|nissan|ford|chevrolet|chevy|volkswagen|volvo|mercedes|bmw|audi|lexus|kia|hyundai|mini|land rover|jaguar|porsche|subaru|mazda|jeep|dodge|chrysler|buick|gmc|cadillac|acura|infiniti|rental cars?|hertz|enterprise|avis|budget|airport)\b", re.I)
 
 def es_hispano(nombre):
-    return bool(PALABRAS_HISPANAS.search(LUGARES.sub(" ", nombre))) and not CADENAS.search(nombre)
+    limpio = re.sub(r"\b(LA|EL|LAS|LOS|DON|MI)\b", " ", LUGARES.sub(" ", nombre))  # siglas (LA = Los Ángeles)
+    return bool(PALABRAS_HISPANAS.search(limpio)) and not CADENAS.search(nombre)
 
 SPANISH_TEXT = re.compile(r"\b(nosotros|servicios|cont[aá]ctenos|cotizaci[oó]n|llame|hablamos espa[ñn]ol|se habla espa[ñn]ol|gratis|horario)\b", re.I)
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
