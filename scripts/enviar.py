@@ -5,6 +5,8 @@ Credenciales SOLO por variables de entorno (secretos de GitHub Actions):
   BUZONES   JSON: [{"usuario":"denis@holawebcita.com","clave":"...","host":"smtppro.zoho.eu","puerto":465,
                     "imap":"imappro.zoho.eu","nombre":"Equipo Webcita"}, ...]
   DIRECCION_POSTAL   dirección física obligatoria por CAN-SPAM.
+  Alternativa en el servidor: CLAVEHOLA y CLAVETU (contraseñas de aplicación de Zoho de
+  equipo@holawebcita.com y equipo@tuwebcita.com) y POSTAL.
 Límites: --por-buzon (por defecto 40/día), solo de lunes a viernes, pausa aleatoria entre envíos.
 Estado en registro/envios.csv; bajas en registro/exclusion.txt (se leen también por IMAP).
 """
@@ -60,7 +62,12 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--por-buzon", type=int, default=40)
     ap.add_argument("--simular", action="store_true"); a = ap.parse_args()
     buzones = json.loads(os.environ.get("BUZONES", "[]"))
-    postal = os.environ.get("DIRECCION_POSTAL", "")
+    # En el servidor, nombres sin guion bajo (la consola VNC no los teclea bien): CLAVEHOLA, CLAVETU, POSTAL
+    for var, usuario in (("CLAVEHOLA", "equipo@holawebcita.com"), ("CLAVETU", "equipo@tuwebcita.com")):
+        if os.environ.get(var) and not any(b["usuario"] == usuario for b in buzones):
+            buzones.append({"usuario": usuario, "clave": os.environ[var], "host": "smtppro.zoho.eu",
+                            "puerto": 465, "imap": "imappro.zoho.eu", "nombre": "Equipo Webcita"})
+    postal = os.environ.get("DIRECCION_POSTAL") or os.environ.get("POSTAL", "")
     if not a.simular and (not buzones or not postal):
         print("Faltan BUZONES o DIRECCION_POSTAL: no se envía nada."); return
     if not a.simular and dt.date.today().weekday() >= 5:
