@@ -17,3 +17,5 @@ Todos a nombre o bajo control de Denis. Sin credenciales en este archivo.
 - Servidor `webcita`: CPX02, Ubuntu, Helsinki, IP 2.29.206.143. 6,64 €/mes. Sustituye a GitHub Actions (desactivado por GitHub en la cuenta de Denis el 17/12).
 - Contraseña root: solo Denis. La primera se expuso en el chat y se cambia en el primer acceso.
 - Secretos del servidor en /etc/webcita/secretos.env (600), se introducen con `webcita-secreto NOMBRE`.
+- 18/12 17:30: servidor conectado a GitHub con llave de despliegue "servidor-hetzner" (lectura/escritura, solo este repo). Temporizadores activos: actualizar (15 min), comprobar (diario 07:00 UTC), prospectar (lunes 06:05 UTC), enviar (L-V 14:17 UTC).
+- Publicación en Cloudflare desde el servidor: pendiente (falta token en el servidor o integración Git de Pages).
