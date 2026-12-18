@@ -93,7 +93,11 @@ def main():
         elif int(u["paso"]) < 3 and (hoy - dt.date.fromisoformat(u["fecha"])).days >= ESPERA[int(u["paso"])]:
             cola.append((int(u["paso"]) + 1, p, u))
     cola.sort(key=lambda c: -c[0])  # primero los seguimientos
-    cuota = {b["usuario"]: a.por_buzon for b in buzones}
+    # Calentamiento: buzones nuevos empiezan con 8/día y suben 4 por cada día laborable con envíos, hasta --por-buzon
+    dias = {}
+    for e in envios: dias.setdefault(e["buzon"], set()).add(e["fecha"])
+    cuota = {b["usuario"]: min(a.por_buzon, 8 + 4 * len(dias.get(b["usuario"], ()))) for b in buzones}
+    print("Cuota de hoy:", cuota)
     porusuario = {b["usuario"]: b for b in buzones}
     conexiones = {}; nuevos = []
     for paso, p, u in cola:
