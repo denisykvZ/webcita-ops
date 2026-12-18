@@ -39,3 +39,11 @@ Días 1–3 del plan de 30 días: marca e infraestructura.
 - Pendiente con Denis: resetear contraseña root (se expuso en el chat) y entrar en consola; añadir llave del servidor a GitHub; token Cloudflare nuevo en el servidor; Zoho; Stripe; dirección postal; repo privado (pendiente de su sí).
 - Nuevo: scripts/alta_cliente.py (demo -> web definitiva en Pages con dominio del cliente).
 - Prospectos limpios: 91 con demo.
+
+## 18/12 tarde
+- Zoho Mail Lite (21,60 €/año): equipo@holawebcita.com y equipo@tuwebcita.com, ambos dominios verificados (SPF, DKIM, DMARC).
+- Servidor: CLAVEHOLA, CLAVETU (contraseñas de aplicación) y POSTAL guardadas en /etc/webcita/secretos.env. SMTP e IMAP probados OK en los dos buzones.
+- enviar.py: calentamiento 8/día por buzón +4 por día con envíos (máx. 40); solo escribe si la demo responde 200.
+- webcita.com y demos.webcita.com responden 200 desde el servidor.
+- Gastado 77,60 € de 250 €. Recurrente: servidor 6,64 €/mes (del saldo prepago).
+- Pendiente: publicar desde el servidor (integración Git de Cloudflare Pages), Stripe.
