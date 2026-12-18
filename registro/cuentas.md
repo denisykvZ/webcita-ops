@@ -11,3 +11,9 @@ Todos a nombre o bajo control de Denis. Sin credenciales en este archivo.
 | 2026-12-17 | Dominios webcita.com, holawebcita.com, tuwebcita.com | Marca y envío | Denis (Cloudflare Registrar, renovación automática) | 33,51 $ |
 | 2026-12-17 | Cloudflare Pages: proyectos `webcita` y `webcita-demos` | Web de la marca y demos | Denis | 0 € |
 | 2026-12-17 | Cloudflare Email Routing: hola@webcita.com → Gmail de Denis | Correo entrante | Denis | 0 € |
+
+## Hetzner (18/12/2026)
+- Cuenta de Denis (email y contraseña suyos). Verificada con saldo prepago.
+- Servidor `webcita`: CPX02, Ubuntu, Helsinki, IP 2.29.206.143. 6,64 €/mes. Sustituye a GitHub Actions (desactivado por GitHub en la cuenta de Denis el 17/12).
+- Contraseña root: solo Denis. La primera se expuso en el chat y se cambia en el primer acceso.
+- Secretos del servidor en /etc/webcita/secretos.env (600), se introducen con `webcita-secreto NOMBRE`.
