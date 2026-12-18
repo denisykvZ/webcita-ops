@@ -5,6 +5,8 @@ cd ~/webcita-ops; set -a; . /etc/webcita/secretos.env; set +a
 PY=~/venv/bin/python3; hoy=$(date +%F); export CLOUDFLARE_ACCOUNT_ID=aeb92bcbd64244417c7c0c4f95bf1d04
 guardar() { git add -A prospectos demos registro 2>/dev/null; git commit -qm "$1" && git pull -q --rebase && git push -q; true; }
 desplegar() {
+  # Con la integración Git de Cloudflare Pages, el push ya publica; wrangler solo si hay token
+  [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "sin token: publica Cloudflare desde GitHub"; return 0; }
   for p in webcita:sitio webcita-demos:demos; do
     npx -y wrangler@4 pages deploy "${p#*:}" --project-name "${p%%:*}" --branch main --commit-dirty=true >/dev/null && echo "desplegado ${p%%:*}"
   done
