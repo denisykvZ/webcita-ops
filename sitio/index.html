@@ -1,36 +1,172 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Webcita | Tu página web en español por $39 al mes</title>
-<meta name="description" content="Webs profesionales en español e inglés para negocios hispanos en EE. UU. Sin pago inicial, sin contrato. $39/mes con dominio y hosting incluidos.">
+<title>Webcita | Páginas web en español e inglés para su negocio, $39 al mes</title>
+<meta name="description" content="Webs profesionales en español e inglés para negocios hispanos en EE. UU. Le enseñamos su web terminada antes de pagar. Sin pago inicial, sin contrato: $39 al mes con hosting y cambios incluidos.">
+<meta property="og:title" content="Webcita | Su negocio en internet, en español e inglés">
+<meta property="og:description" content="Le enseñamos su web terminada antes de pagar. $39 al mes, sin contrato.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;line-height:1.6}
+:root{--c:#4f46e5;--o:#1e1b4b;--l:#eef2ff;--a:#f59e0b;--g:#6b7280}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;line-height:1.6}
 body.en [lang=es],body:not(.en) [lang=en]{display:none}
-header{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto;padding:1rem 1.25rem}
-.logo{font-weight:800;font-size:1.4rem;color:#4338ca}.logo span{color:#f59e0b}
-button{border:1px solid #d1d5db;background:#fff;border-radius:6px;padding:.3rem .7rem;cursor:pointer}
-.hero{background:linear-gradient(135deg,#eef2ff,#fff7ed);padding:4rem 1.25rem;text-align:center}
-.hero h1{font-size:clamp(2rem,5vw,3rem);margin:.2rem 0 1rem;color:#1e1b4b}
-.cta{display:inline-block;background:#4338ca;color:#fff;padding:.9rem 1.6rem;border-radius:10px;text-decoration:none;font-weight:700;margin-top:1rem}
-section{max-width:1000px;margin:auto;padding:3rem 1.25rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
-.card{border:1px solid #e5e7eb;border-radius:12px;padding:1.25rem}
-.precio{font-size:3rem;font-weight:800;color:#4338ca}
-footer{text-align:center;color:#6b7280;font-size:.85rem;padding:2rem 1rem;border-top:1px solid #e5e7eb}
+a{color:inherit}.w{max-width:1120px;margin:auto;padding:0 1.25rem}
+.ic{width:22px;height:22px;flex:none}
+header{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid #0000000d}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.logo{font-weight:800;font-size:1.5rem;color:var(--o);text-decoration:none;letter-spacing:-.03em}.logo span{color:var(--a)}
+nav{display:flex;align-items:center;gap:1.4rem;font-weight:600;font-size:.95rem}nav a{text-decoration:none;color:#374151}
+.idioma{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:.35rem .8rem;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:12px;text-decoration:none;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.p{background:var(--c);color:#fff!important;box-shadow:0 10px 24px -10px var(--c)}.s{background:#fff;color:var(--o)!important;border:1px solid #e5e7eb}
+nav .btn{padding:.55rem 1rem}
+.hero{background:radial-gradient(circle at 80% 10%,#fde68a55,transparent 40%),radial-gradient(circle at 10% 90%,#c7d2fe66,transparent 45%),#fafaff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding-top:4rem;padding-bottom:4rem}
+.chip{display:inline-flex;gap:.45rem;align-items:center;background:#fff;border:1px solid #e0e7ff;border-radius:999px;padding:.35rem .9rem;font-size:.85rem;font-weight:700;color:var(--c)}
+h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.05;letter-spacing:-.035em;color:var(--o);margin:1.1rem 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--c),#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.18rem;color:#4b5563;max-width:36rem}
+.acc{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.8rem 0 1.4rem}
+.puntos{display:flex;flex-wrap:wrap;gap:1.2rem;font-weight:600;color:#374151;font-size:.95rem}.puntos span{display:flex;align-items:center;gap:.4rem}.puntos .ic{color:#16a34a;width:20px;height:20px}
+.telefono{position:relative;width:300px;height:610px;margin:auto;border-radius:44px;background:#0f172a;padding:12px;box-shadow:0 40px 80px -30px #1e1b4b99,0 0 0 2px #334155 inset;transform:rotate(-3deg)}
+.telefono .pant{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}.telefono iframe{width:390px;border:0;transform-origin:0 0}
+.telefono:before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#0f172a;border-radius:20px;z-index:2}
+.flota{position:absolute;background:#fff;border-radius:14px;padding:.6rem .9rem;font-size:.85rem;font-weight:700;box-shadow:0 15px 35px -15px #0f172a66;display:flex;gap:.5rem;align-items:center;color:var(--o)}
+.flota .ic{color:#16a34a}
+section{padding:5rem 0}
+.tit{text-align:center;max-width:44rem;margin:0 auto 3rem}.tit small{color:var(--c);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}
+h2{font-size:clamp(1.9rem,3.8vw,2.8rem);line-height:1.15;letter-spacing:-.025em;color:var(--o);margin:.4rem 0 .8rem}
+.tit p{color:var(--g);font-size:1.08rem;margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.card{background:#fff;border:1px solid #eef0f5;border-radius:20px;padding:1.7rem;box-shadow:0 14px 34px -22px #1e1b4b55}
+.card h3{margin:.8rem 0 .3rem;color:var(--o);font-size:1.15rem}.card p{margin:0;color:var(--g)}
+.icb{width:48px;height:48px;border-radius:14px;background:var(--l);color:var(--c);display:grid;place-items:center}
+.gris{background:#f8fafc}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;counter-reset:p}
+.paso{position:relative;padding:1.7rem;border-radius:20px;background:#fff;border:1px solid #eef0f5}
+.paso:before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;font-size:1.1rem}
+.paso h3{margin:1rem 0 .3rem;color:var(--o)}.paso p{margin:0;color:var(--g)}
+.ejemplos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.ej{text-decoration:none;text-align:center}
+.mini{width:100%;aspect-ratio:9/16;max-height:520px;border-radius:28px;background:#0f172a;padding:9px;box-shadow:0 30px 60px -30px #1e1b4b88;overflow:hidden;position:relative}
+.mini iframe{width:390px;height:820px;border:0;border-radius:20px;transform-origin:0 0;pointer-events:none;background:#fff}
+.ej h3{margin:1rem 0 .1rem;color:var(--o)}.ej p{margin:0;color:var(--g);font-size:.95rem}
+.precio{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.plan{background:linear-gradient(160deg,var(--o),#312e81);color:#fff;border-radius:28px;padding:2.5rem;box-shadow:0 40px 80px -40px #1e1b4bcc}
+.cifra{font-size:4.5rem;font-weight:800;letter-spacing:-.04em;line-height:1}.cifra small{font-size:1.1rem;font-weight:600;opacity:.8;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:1.5rem 0}.plan li{display:flex;gap:.6rem;align-items:flex-start;margin:.55rem 0}.plan li .ic{color:#86efac;margin-top:.15rem}
+.plan .btn{width:100%;background:#fff;color:var(--o)!important}
+.anual{opacity:.85;font-size:.95rem;margin-top:.4rem}
+.garantia{display:flex;gap:1rem;align-items:flex-start;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:18px;padding:1.3rem;margin-top:1.2rem}.garantia .ic{color:#059669;width:30px;height:30px}
+.compara{width:100%;border-collapse:collapse;font-size:.98rem}.compara td,.compara th{padding:.8rem .5rem;border-bottom:1px solid #e5e7eb;text-align:left}
+.compara th{color:var(--g);font-weight:600;font-size:.85rem}.compara td:last-child{font-weight:700;color:var(--c)}
+details{background:#fff;border:1px solid #eef0f5;border-radius:16px;padding:1.1rem 1.3rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:700;color:var(--o);list-style:none;display:flex;justify-content:space-between}summary:after{content:"+";color:var(--c);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}details p{color:var(--g);margin:.7rem 0 0}
+.faq{max-width:760px;margin:auto}
+.cierre{background:linear-gradient(135deg,var(--c),#db2777);color:#fff;text-align:center;border-radius:32px;padding:4rem 1.5rem}
+.cierre h2{color:#fff}.cierre p{opacity:.92;font-size:1.1rem;max-width:36rem;margin:0 auto}.cierre .acc{justify-content:center}.cierre .s{border:0}
+footer{color:var(--g);font-size:.9rem;padding:2.5rem 0;border-top:1px solid #eef0f5}footer .w{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+@media(max-width:900px){
+ nav a:not(.btn){display:none}.hero .w,.precio{grid-template-columns:1fr}.grid3,.pasos,.ejemplos{grid-template-columns:1fr}
+ .telefono{width:260px;height:530px;transform:none}.flota{display:none}.mini{max-width:300px;margin:auto}
+}
 </style></head><body>
-<header><div class="logo">web<span>cita</span></div><button onclick="document.body.classList.toggle('en')">ES / EN</button></header>
-<div class="hero">
-<h1><span lang="es">Tu negocio merece una web que traiga clientes</span><span lang="en">Your business deserves a website that brings customers</span></h1>
-<p><span lang="es">Hacemos tu página en español e inglés, la publicamos con tu dominio y la mantenemos al día. Tú solo atiendes las llamadas.</span><span lang="en">We build your site in Spanish and English, publish it on your own domain and keep it updated. You just answer the calls.</span></p>
-<a class="cta" href="mailto:hola@webcita.com?subject=Quiero%20mi%20web"><span lang="es">Quiero mi web</span><span lang="en">I want my website</span></a>
+<header><div class="w"><a class="logo" href="/">web<span>cita</span></a>
+<nav><a href="#ejemplos"><span lang="es">Ejemplos</span><span lang="en">Examples</span></a><a href="#precio"><span lang="es">Precio</span><span lang="en">Pricing</span></a><a href="#preguntas"><span lang="es">Preguntas</span><span lang="en">FAQ</span></a>
+<button class="idioma" onclick="document.body.classList.toggle('en')">ES · EN</button>
+<a class="btn p" href="#empezar"><span lang="es">Quiero mi web</span><span lang="en">Get my website</span></a></nav></div></header>
+
+<div class="hero"><div class="w"><div>
+<span class="chip">★ <span lang="es">Para negocios hispanos en EE. UU.</span><span lang="en">For Hispanic businesses in the US</span></span>
+<h1><span lang="es">Su negocio en internet, <em>en español e inglés</em>, en 48 horas</span><span lang="en">Your business online, <em>in Spanish and English</em>, in 48 hours</span></h1>
+<p class="lead"><span lang="es">Hacemos su página web moderna, con botones para que le llamen y le escriban por WhatsApp desde el celular. Se la enseñamos terminada <b>antes de que pague nada</b>.</span><span lang="en">We build your modern website, with buttons so customers can call you or text you on WhatsApp from their phone. We show it to you finished <b>before you pay anything</b>.</span></p>
+<div class="acc"><a class="btn p" href="#empezar"><span lang="es">Pedir mi web gratis</span><span lang="en">Request my free preview</span></a><a class="btn s" href="#ejemplos"><span lang="es">Ver ejemplos</span><span lang="en">See examples</span></a></div>
+<div class="puntos">
+<span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang="es">Sin pago inicial</span><span lang="en">No upfront cost</span></span>
+<span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang="es">Sin contrato</span><span lang="en">No contract</span></span>
+<span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang="es">Cambios incluidos</span><span lang="en">Updates included</span></span>
+</div></div>
+<div style="position:relative">
+<div class="telefono"><div class="pant"><iframe src="/ejemplos/taqueria/" title="Ejemplo" loading="lazy"></iframe></div></div>
+<div class="flota" style="top:12%;left:-4%"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span lang="es">Llamar con un toque</span><span lang="en">One-tap calling</span></div>
+<div class="flota" style="bottom:14%;right:-2%"><span style="font-size:1.1rem">🇺🇸 🇲🇽</span><span lang="es">Español · English</span><span lang="en">English · Español</span></div>
+</div></div></div>
+
+<section><div class="w"><div class="tit"><small><span lang="es">Qué incluye</span><span lang="en">What's included</span></small>
+<h2><span lang="es">Todo lo que necesita, sin complicaciones</span><span lang="en">Everything you need, no hassle</span></h2>
+<p><span lang="es">Usted se dedica a su negocio. Nosotros nos encargamos de la web.</span><span lang="en">You run your business. We take care of the website.</span></p></div>
+<div class="grid3">
+<div class="card"><div class="icb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3><span lang="es">Perfecta en el celular</span><span lang="en">Looks great on phones</span></h3><p><span lang="es">La mayoría de sus clientes le buscan desde el móvil. Su web se verá impecable ahí.</span><span lang="en">Most customers search from their phone. Your site will look sharp there.</span></p></div>
+<div class="card"><div class="icb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg></div><h3><span lang="es">Llamadas y WhatsApp</span><span lang="en">Calls and WhatsApp</span></h3><p><span lang="es">Botones grandes para que le contacten con un solo toque.</span><span lang="en">Big buttons so customers reach you with one tap.</span></p></div>
+<div class="card"><div class="icb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><h3><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></h3><p><span lang="es">Un botón cambia el idioma. Llegue a todos sus clientes.</span><span lang="en">One button switches language. Reach every customer.</span></p></div>
+<div class="card"><div class="icb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3><span lang="es">Mapa y horario</span><span lang="en">Map and hours</span></h3><p><span lang="es">Que le encuentren fácil: dirección, mapa y horario siempre al día.</span><span lang="en">Easy to find: address, map and up-to-date hours.</span></p></div>
+<div class="card"><div class="icb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3><span lang="es">Rápida y segura</span><span lang="en">Fast and secure</span></h3><p><span lang="es">Alojamiento y certificado de seguridad (HTTPS) incluidos.</span><span lang="en">Hosting and security certificate (HTTPS) included.</span></p></div>
+<div class="card"><div class="icb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3><span lang="es">Cambios cuando los necesite</span><span lang="en">Changes when you need them</span></h3><p><span lang="es">¿Nuevo horario, precio o servicio? Escríbanos y lo cambiamos.</span><span lang="en">New hours, prices or services? Message us and we update it.</span></p></div>
+</div></div></section>
+
+<section class="gris"><div class="w"><div class="tit"><small><span lang="es">Cómo funciona</span><span lang="en">How it works</span></small>
+<h2><span lang="es">Vea su web antes de pagar</span><span lang="en">See your site before you pay</span></h2></div>
+<div class="pasos">
+<div class="paso"><h3><span lang="es">Le preparamos una muestra</span><span lang="en">We build a preview</span></h3><p><span lang="es">Con el nombre, servicios y teléfono de su negocio. Gratis y sin compromiso.</span><span lang="en">With your business name, services and phone. Free, no obligation.</span></p></div>
+<div class="paso"><h3><span lang="es">Usted la revisa</span><span lang="en">You review it</span></h3><p><span lang="es">Nos dice qué cambiar: fotos, textos, colores. La ajustamos a su gusto.</span><span lang="en">Tell us what to change: photos, text, colors. We adjust it for you.</span></p></div>
+<div class="paso"><h3><span lang="es">La publicamos en 48 h</span><span lang="en">We publish it in 48 h</span></h3><p><span lang="es">En su propio dominio. Nosotros la mantenemos; usted atiende a sus clientes.</span><span lang="en">On your own domain. We maintain it; you serve your customers.</span></p></div>
+</div></div></section>
+
+<section id="ejemplos"><div class="w"><div class="tit"><small><span lang="es">Ejemplos</span><span lang="en">Examples</span></small>
+<h2><span lang="es">Así puede quedar la suya</span><span lang="en">Here's how yours could look</span></h2>
+<p><span lang="es">Diseños de ejemplo con negocios ficticios. Toque uno para verlo completo.</span><span lang="en">Sample designs with fictional businesses. Tap one to see it in full.</span></p></div>
+<div class="ejemplos">
+<a class="ej" href="/ejemplos/taqueria/" target="_blank"><div class="mini"><iframe src="/ejemplos/taqueria/" title="Taquería" loading="lazy" tabindex="-1"></iframe></div><h3><span lang="es">Restaurante</span><span lang="en">Restaurant</span></h3><p>Taquería La Esquina · San Antonio</p></a>
+<a class="ej" href="/ejemplos/salon/" target="_blank"><div class="mini"><iframe src="/ejemplos/salon/" title="Salón" loading="lazy" tabindex="-1"></iframe></div><h3><span lang="es">Salón de belleza</span><span lang="en">Beauty salon</span></h3><p>Salón Bella Luna · Phoenix</p></a>
+<a class="ej" href="/ejemplos/techos/" target="_blank"><div class="mini"><iframe src="/ejemplos/techos/" title="Techos" loading="lazy" tabindex="-1"></iframe></div><h3><span lang="es">Construcción</span><span lang="en">Construction</span></h3><p>García Roofing · Houston</p></a>
+</div></div></section>
+
+<section id="precio" class="gris"><div class="w precio">
+<div><small style="color:var(--c);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem"><span lang="es">Precio</span><span lang="en">Pricing</span></small>
+<h2><span lang="es">Un precio claro. Sin sorpresas.</span><span lang="en">One clear price. No surprises.</span></h2>
+<p style="color:var(--g);font-size:1.08rem"><span lang="es">Una web hecha a medida suele costar cientos o miles de dólares por adelantado. Con Webcita no paga nada al empezar y todo está incluido.</span><span lang="en">A custom website usually costs hundreds or thousands of dollars upfront. With Webcita you pay nothing to start and everything is included.</span></p>
+<table class="compara"><tr><th></th><th><span lang="es">Lo habitual</span><span lang="en">Typical</span></th><th>Webcita</th></tr>
+<tr><td><span lang="es">Pago inicial</span><span lang="en">Upfront cost</span></td><td><span lang="es">Cientos de $</span><span lang="en">Hundreds of $</span></td><td>$0</td></tr>
+<tr><td><span lang="es">Ver la web antes de pagar</span><span lang="en">See it before paying</span></td><td>✕</td><td>✓</td></tr>
+<tr><td><span lang="es">Cambios</span><span lang="en">Updates</span></td><td><span lang="es">Se cobran aparte</span><span lang="en">Billed extra</span></td><td><span lang="es">Incluidos</span><span lang="en">Included</span></td></tr>
+<tr><td><span lang="es">Permanencia</span><span lang="en">Contract</span></td><td><span lang="es">Contratos</span><span lang="en">Contracts</span></td><td><span lang="es">Ninguna</span><span lang="en">None</span></td></tr></table>
 </div>
-<section><div class="grid">
-<div class="card"><h3><span lang="es">Lista antes de pagar</span><span lang="en">Ready before you pay</span></h3><p><span lang="es">Te enseñamos tu web terminada. Si te gusta, la activas.</span><span lang="en">We show you your finished site. If you like it, you turn it on.</span></p></div>
-<div class="card"><h3><span lang="es">Llamadas y WhatsApp</span><span lang="en">Calls and WhatsApp</span></h3><p><span lang="es">Botones para que tus clientes te llamen o escriban con un toque desde el móvil.</span><span lang="en">Buttons so customers can call or text you with one tap.</span></p></div>
-<div class="card"><h3><span lang="es">Sin contrato</span><span lang="en">No contract</span></h3><p><span lang="es">Cancela cuando quieras. El primer mes tiene garantía de devolución.</span><span lang="en">Cancel anytime. First month money-back guarantee.</span></p></div>
-</div></section>
-<section style="text-align:center"><div class="precio">$39<small style="font-size:1rem">/<span lang="es">mes</span><span lang="en">mo</span></small></div>
-<p><span lang="es">Incluye dominio, hosting, seguridad (HTTPS) y un cambio al mes. O $390 al año (2 meses gratis).</span><span lang="en">Includes domain, hosting, security (HTTPS) and one update per month. Or $390/year (2 months free).</span></p>
-<a class="cta" href="mailto:hola@webcita.com?subject=Quiero%20mi%20web"><span lang="es">Escríbenos</span><span lang="en">Contact us</span></a></section>
-<footer>© 2026 Webcita · <a href="mailto:hola@webcita.com">hola@webcita.com</a> · <a href="/privacidad.html">Privacidad</a></footer>
+<div class="plan"><div style="font-weight:700;opacity:.85"><span lang="es">Plan Webcita</span><span lang="en">Webcita plan</span></div>
+<div class="cifra">$39<small>/<span lang="es">mes</span><span lang="en">mo</span></small></div>
+<div class="anual"><span lang="es">O $390 al año: 2 meses gratis</span><span lang="en">Or $390/year: 2 months free</span></div>
+<ul>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang="es">Web en español e inglés, hecha para usted</span><span lang="en">Spanish and English website, made for you</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang="es">Dominio propio (sunegocio.com)</span><span lang="en">Your own domain (yourbusiness.com)</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang="es">Alojamiento y HTTPS</span><span lang="en">Hosting and HTTPS</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang="es">Botones de llamada y WhatsApp, mapa y horario</span><span lang="en">Call and WhatsApp buttons, map and hours</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang="es">Cambios incluidos cada mes</span><span lang="en">Monthly updates included</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang="es">Cancele cuando quiera</span><span lang="en">Cancel anytime</span></li>
+</ul>
+<a class="btn" href="#empezar"><span lang="es">Pedir mi muestra gratis</span><span lang="en">Request my free preview</span></a>
+<div class="garantia" style="color:#064e3b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg><div><b><span lang="es">Garantía de 30 días</span><span lang="en">30-day guarantee</span></b><br><span lang="es">Si el primer mes no le convence, le devolvemos su dinero.</span><span lang="en">If the first month doesn't work for you, we refund your money.</span></div></div>
+</div></div></section>
+
+<section id="preguntas"><div class="w"><div class="tit"><small><span lang="es">Preguntas</span><span lang="en">FAQ</span></small><h2><span lang="es">Preguntas frecuentes</span><span lang="en">Frequently asked questions</span></h2></div>
+<div class="faq">
+<details><summary><span lang="es">¿De verdad no pago nada hasta verla?</span><span lang="en">Do I really pay nothing until I see it?</span></summary><p><span lang="es">Así es. Le preparamos la web, usted la ve y solo si le gusta activa el plan.</span><span lang="en">Correct. We build the site, you see it, and only if you like it do you start the plan.</span></p></details>
+<details><summary><span lang="es">Ya tengo dominio, ¿lo puedo usar?</span><span lang="en">I already have a domain. Can I use it?</span></summary><p><span lang="es">Sí. Lo conectamos a su nueva web y usted sigue siendo el dueño. Si no tiene, se lo registramos a nombre de su negocio.</span><span lang="en">Yes. We connect it to your new site and you keep ownership. If you don't have one, we register it in your business's name.</span></p></details>
+<details><summary><span lang="es">¿Puedo poner mis propias fotos?</span><span lang="en">Can I use my own photos?</span></summary><p><span lang="es">Claro. Mándenos sus fotos por WhatsApp o correo y las añadimos.</span><span lang="en">Of course. Send your photos by WhatsApp or email and we add them.</span></p></details>
+<details><summary><span lang="es">¿Cómo pido un cambio?</span><span lang="en">How do I request a change?</span></summary><p><span lang="es">Escríbanos a hola@webcita.com. Los cambios pequeños se hacen en uno o dos días hábiles.</span><span lang="en">Email hola@webcita.com. Small changes are done within one or two business days.</span></p></details>
+<details><summary><span lang="es">¿Y si quiero cancelar?</span><span lang="en">What if I want to cancel?</span></summary><p><span lang="es">Puede cancelar cuando quiera, sin penalización. Si tiene dominio propio, sigue siendo suyo.</span><span lang="en">Cancel anytime, no penalty. If you have your own domain, it stays yours.</span></p></details>
+<details><summary><span lang="es">¿Cómo se paga?</span><span lang="en">How do I pay?</span></summary><p><span lang="es">Con tarjeta, de forma segura a través de Stripe. Le enviamos el enlace de pago cuando apruebe su web.</span><span lang="en">By card, securely through Stripe. We send you the payment link once you approve your site.</span></p></details>
+</div></div></section>
+
+<section id="empezar" style="padding-top:0"><div class="w"><div class="cierre">
+<h2><span lang="es">Pida su muestra gratis hoy</span><span lang="en">Get your free preview today</span></h2>
+<p><span lang="es">Escríbanos el nombre de su negocio, su ciudad y su teléfono. Le enviamos su web de muestra en 1 o 2 días hábiles.</span><span lang="en">Send us your business name, city and phone. We'll send your preview within 1–2 business days.</span></p>
+<div class="acc"><a class="btn s" href="mailto:hola@webcita.com?subject=Quiero%20mi%20web%20de%20muestra&body=Nombre%20del%20negocio%3A%0ACiudad%3A%0ATel%C3%A9fono%3A%0AWeb%20actual%20(si%20tiene)%3A%0A"><span lang="es">Escribir a hola@webcita.com</span><span lang="en">Email hola@webcita.com</span></a></div>
+</div></div></section>
+
+<footer><div class="w"><div><b style="color:var(--o)">web<span style="color:var(--a)">cita</span></b> · <span lang="es">Webs para negocios hispanos en EE. UU.</span><span lang="en">Websites for Hispanic businesses in the US</span></div>
+<div><a href="mailto:hola@webcita.com">hola@webcita.com</a> · <a href="/privacidad.html"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a> · © 2026 Webcita</div></div></footer>
+<script>document.querySelectorAll('.pant').forEach(m=>{const f=m.querySelector('iframe');const r=()=>{const k=m.clientWidth/390;f.style.transform='scale('+k+')';f.style.height=(m.clientHeight/k)+'px'};r();addEventListener('resize',r)});document.querySelectorAll('.mini').forEach(m=>{const f=m.querySelector('iframe');const r=()=>{f.style.transform='scale('+((m.clientWidth-18)/390)+')'};r();addEventListener('resize',r)})</script>
 </body></html>
