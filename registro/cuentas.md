@@ -19,3 +19,8 @@ Todos a nombre o bajo control de Denis. Sin credenciales en este archivo.
 - Secretos del servidor en /etc/webcita/secretos.env (600), se introducen con `webcita-secreto NOMBRE`.
 - 18/12 17:30: servidor conectado a GitHub con llave de despliegue "servidor-hetzner" (lectura/escritura, solo este repo). Temporizadores activos: actualizar (15 min), comprobar (diario 07:00 UTC), prospectar (lunes 06:05 UTC), enviar (L-V 14:17 UTC).
 - Publicación en Cloudflare desde el servidor: pendiente (falta token en el servidor o integración Git de Pages).
+
+## Cloudflare Pages (18/12)
+- webcita-demos-git: conectado a GitHub denisykvZ/webcita-ops (rama main, salida `demos`). Cada push publica solo. Dominio demos.webcita.com movido aquí.
+- webcita-demos (antiguo, subida directa): sin dominio, se puede borrar.
+- Zoho: equipo@holawebcita.com (admin) y equipo@tuwebcita.com, IMAP activado en ambos.

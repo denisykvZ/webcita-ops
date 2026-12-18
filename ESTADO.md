@@ -46,4 +46,5 @@ Días 1–3 del plan de 30 días: marca e infraestructura.
 - enviar.py: calentamiento 8/día por buzón +4 por día con envíos (máx. 40); solo escribe si la demo responde 200.
 - webcita.com y demos.webcita.com responden 200 desde el servidor.
 - Gastado 77,60 € de 250 €. Recurrente: servidor 6,64 €/mes (del saldo prepago).
-- Pendiente: publicar desde el servidor (integración Git de Cloudflare Pages), Stripe.
+- Demos: publicación automática con Cloudflare Pages conectado a GitHub (webcita-demos-git → demos.webcita.com).
+- Pendiente: Stripe.
