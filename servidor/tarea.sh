@@ -17,7 +17,7 @@ case "$1" in
     $PY scripts/overture.py --release "$REL" --salida /tmp/candidatos.csv || exit 1
     for c in "Houston" "San Antonio" "Dallas" "Fort Worth" "Austin" "El Paso" "Phoenix" "Los Angeles" "San Diego" "Miami" "Chicago" "Denver"; do
       slug=$(echo "$c" | tr '[:upper:] ' '[:lower:]-'); echo "$c|$slug"
-    done | xargs -P 4 -I{} bash -c 'c="${1%%|*}"; s="${1##*|}"; timeout 40m '"$PY"' scripts/prospectar.py --ciudad "$c" --limite 300 --analizar 2500 --candidatos /tmp/candidatos.csv --salida "prospectos/'"$hoy"'-$s.csv"' _ {}
+    done | xargs -P 2 -I{} bash -c 'c="${1%%|*}"; s="${1##*|}"; timeout 40m '"$PY"' scripts/prospectar.py --ciudad "$c" --limite 300 --analizar 2500 --candidatos /tmp/candidatos.csv --salida "prospectos/'"$hoy"'-$s.csv"' _ {}
     $PY scripts/generar_demos.py prospectos/$hoy-*.csv || true
     guardar "Prospectos $hoy"; desplegar ;;
   enviar) git pull -q --rebase; $PY scripts/enviar.py && guardar "Envíos $hoy" ;;
