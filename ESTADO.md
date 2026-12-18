@@ -48,3 +48,4 @@ Días 1–3 del plan de 30 días: marca e infraestructura.
 - Gastado 77,60 € de 250 €. Recurrente: servidor 6,64 €/mes (del saldo prepago).
 - Demos: publicación automática con Cloudflare Pages conectado a GitHub (webcita-demos-git → demos.webcita.com).
 - Pendiente: Stripe.
+- 18/12 noche: rediseño de webcita.com (ejemplos, precio, garantía, preguntas) y de la plantilla de demos. Un solo proyecto Pages (webcita-demos-git, build `scripts/publicar.sh` → `publico/`) sirve webcita.com y demos.webcita.com.
