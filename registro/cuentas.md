@@ -21,8 +21,8 @@ Todos a nombre o bajo control de Denis. Sin credenciales en este archivo.
 - Publicación en Cloudflare desde el servidor: pendiente (falta token en el servidor o integración Git de Pages).
 
 ## Cloudflare Pages (18/12)
-- webcita-demos-git: conectado a GitHub denisykvZ/webcita-ops (rama main, salida `demos`). Cada push publica solo. Dominio demos.webcita.com movido aquí.
-- webcita-demos (antiguo, subida directa): sin dominio, se puede borrar.
+- webcita-demos-git: conectado a GitHub denisykvZ/webcita-ops (rama main, build `bash scripts/publicar.sh`, salida `publico`). Sirve webcita.com, www.webcita.com y demos.webcita.com. Cada push publica solo.
+- webcita y webcita-demos (antiguos, subida directa): sin dominio, se pueden borrar.
 - Zoho: equipo@holawebcita.com (admin) y equipo@tuwebcita.com, IMAP activado en ambos.
 
 ## Stripe (18/12)
