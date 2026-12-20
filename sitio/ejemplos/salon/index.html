@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1e1033">
 <link rel="preload" as="image" href="/_f/pelo3.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--c:#7c3aed;--o:#1e1033;--l:#f5f3ff;--a:#f0abfc;--r:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -106,8 +106,20 @@ footer{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}
  .movil .btn{box-shadow:0 10px 25px -8px #0008}
 }
 
+body{font-family:'DM Sans',system-ui,sans-serif}h1,h2,.marca,.resena h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.025em}
+.btn{border-radius:999px}.mono{border-radius:50%}
+.hero{background:var(--l);color:var(--o);align-items:center;min-height:min(80vh,660px)}.hero:before{display:none}
+.hero .bg{left:52%;right:max(1.25rem,calc((100vw - 1140px)/2));top:2.5rem;bottom:2.5rem;border-radius:32px;box-shadow:0 40px 80px -40px #0008}
+.hero .w>*{max-width:46%}.hero h1{color:var(--o)}.hero .lema{color:var(--c)}.hero .lead{color:#4b5563}
+.hero .chip{background:#fff;border-color:#e5e7eb;color:var(--o)}.hero .chip .ic{color:var(--c)}
+.card{border:0;background:var(--l)}.card.activa,.card:hover{background:#fff}
+.oscuro{background:var(--l);color:var(--o)}.oscuro h2{color:var(--o)}.oscuro .eti{color:var(--c)}
+.razon{background:#fff;border-color:#0000000d}.razon:hover{background:#fff}.razon .ic{color:var(--c)}.razon p{color:#6b7280}
+.galeria{grid-template-columns:1fr 1fr 1fr}.franja{background:#fff}
+@media(max-width:860px){.hero{flex-direction:column;align-items:stretch}.hero .bg{position:relative;inset:auto;display:block;height:260px;margin:1.25rem 1.25rem 0;border-radius:22px}.hero .w>*{max-width:none}.galeria{grid-template-columns:1fr 1fr}}
+
 </style></head>
-<body class="e-clasico">
+<body class="e-dividido">
 <header><div class="w"><a class="marca" href="#"><span class="mono">S</span><span>Salón Bella Luna</span></a>
 <nav><a href="#servicios"><span><span lang="es">Servicios</span><span lang="en">Services</span></span></a><a href="#contacto"><span><span lang="es">Contacto</span><span lang="en">Contact</span></span></a>
 <button class="idioma" onclick="document.body.classList.toggle('en');document.documentElement.lang=document.body.classList.contains('en')?'en':'es'">ES · EN</button>
