@@ -82,13 +82,20 @@ def generar(p, demo=False, fotos="/_f/"):
     tel_txt = e(tel_bonito(p.get("telefono", "")))
     comida = p["carta"]
 
+    rueda = [f[1], f[2], f[3], f[0]]
+    def wa_txt(s):
+        t = (f"Hola, quiero hacer un pedido: {s['es']}" if comida else f"Hola, me interesa: {s['es']}. ¿Me pueden dar un presupuesto?")
+        return f"https://wa.me/{wa}?text=" + urllib.parse.quote(t)
+    pedir = b("Pedir por WhatsApp", "Order on WhatsApp") if comida else b("Pedir presupuesto", "Get a quote")
     servicios = "".join(
-        f'<div class="card"><span class="num">{i+1:02d}</span>{b(s["es"], s["en"], "h3")}'
-        f'{b(s.get("desc_es", ""), s.get("desc_en", ""), "p") if s.get("desc_es") else ""}</div>'
+        f'<a class="card{" activa" if i == 0 else ""}" href="{wa_txt(s)}" target="_blank" rel="noopener" data-foto="{chica(rueda[i % 4])}">'
+        f'<span class="num">{i+1:02d}</span>{b(s["es"], s["en"], "h3")}'
+        f'{b(s.get("desc_es", ""), s.get("desc_en", ""), "p") if s.get("desc_es") else ""}'
+        f'<span class="pedir">{icono("wa")}{pedir}{icono("flecha")}</span></a>'
         for i, s in enumerate(p["servicios"][:6]))
     razones = "".join(f'<div class="razon">{icono("ok")}{b(a, bb, "h3")}{b(d, dn, "p")}</div>'
                       for a, bb, d, dn in p["razones"])
-    galeria = "".join(f'<img src="{chica(x)}" alt="" loading="lazy">' for x in (f[2], f[3], f[0]))
+    galeria = "".join(f'<button class="gi" data-grande="{grande(x)}" aria-label="Ampliar foto"><img src="{chica(x)}" alt="" loading="lazy"></button>' for x in (f[2], f[3], f[0]))
     horario = "".join(f"<li>{e(h)}</li>" for h in p.get("horario", []))
 
     barra = robots = ""
@@ -135,7 +142,24 @@ nav{{display:flex;align-items:center;gap:1.3rem;font-size:.95rem;font-weight:500
 .p{{background:var(--c);color:#fff;box-shadow:0 10px 24px -10px var(--c)}}.wa{{background:#1fa855;color:#fff}}
 .s{{background:#ffffff1f;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(4px)}}.blanco{{background:#fff;color:var(--o)}}
 nav .btn{{padding:.55rem 1rem;font-size:.9rem}}
-.hero{{position:relative;min-height:min(86vh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--o) url("{grande(f[0])}") center/cover no-repeat}}
+.hero{{position:relative;overflow:hidden;min-height:min(86vh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--o)}}
+.hero .bg{{position:absolute;inset:0;background:url("{grande(f[0])}") center/cover no-repeat;animation:zoom 14s ease-out both}}
+@keyframes zoom{{from{{transform:scale(1.12)}}to{{transform:scale(1)}}}}
+@keyframes sube{{from{{opacity:0;transform:translateY(24px)}}to{{opacity:1;transform:none}}}}
+.hero .w>*{{animation:sube .8s cubic-bezier(.2,.7,.2,1) both}}.hero .w>*:nth-child(2){{animation-delay:.1s}}.hero .w>*:nth-child(3){{animation-delay:.2s}}.hero .w>*:nth-child(4){{animation-delay:.3s}}.hero .w>*:nth-child(5){{animation-delay:.4s}}
+.hero .p{{position:relative;overflow:hidden}}.hero .p:after{{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:brillo 3.5s 1.5s infinite}}
+@keyframes brillo{{0%{{left:-60%}}35%,100%{{left:130%}}}}
+header.sombra{{box-shadow:0 8px 30px -12px #0003}}
+.rv{{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}}.rv.ver{{opacity:1;transform:none}}
+.flota{{position:fixed;right:1.4rem;bottom:1.4rem;z-index:30;display:flex;align-items:center;gap:.7rem;text-decoration:none}}
+.flota .bur{{background:#fff;color:#111;border-radius:14px;padding:.55rem .9rem;font-size:.88rem;font-weight:600;box-shadow:0 12px 30px -10px #0005;opacity:0;transform:translateX(10px);transition:.3s}}
+.flota:hover .bur,.flota.hola .bur{{opacity:1;transform:none}}
+.flota .bola{{position:relative;width:60px;height:60px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px #1fa855}}
+.flota .bola .ic{{width:28px;height:28px}}.flota .bola:before{{content:"";position:absolute;inset:0;border-radius:50%;background:#1fa855;animation:pulso 2.4s infinite;z-index:-1}}
+@keyframes pulso{{0%{{transform:scale(1);opacity:.6}}100%{{transform:scale(1.7);opacity:0}}}}
+dialog.caja{{border:0;padding:0;background:transparent;max-width:min(92vw,1100px)}}dialog.caja::backdrop{{background:#000c;backdrop-filter:blur(4px)}}
+dialog.caja img{{max-height:86vh;border-radius:16px}}dialog.caja button{{position:absolute;top:.6rem;right:.6rem;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;cursor:pointer}}
+@media(prefers-reduced-motion:reduce){{*,*:before,*:after{{animation:none!important;transition:none!important}}.rv{{opacity:1;transform:none}}}}
 .hero:before{{content:"";position:absolute;inset:0;background:linear-gradient(90deg,{oscuro}f2 0%,{oscuro}b3 45%,{oscuro}33 100%),linear-gradient(0deg,{oscuro}cc,transparent 50%)}}
 .hero .w{{position:relative;width:100%;padding-top:5rem;padding-bottom:4.5rem}}
 .chips{{display:flex;flex-wrap:wrap;gap:.5rem}}
@@ -152,16 +176,22 @@ section{{padding:5.5rem 0}}
 .eti{{display:inline-block;color:var(--c);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;margin-bottom:.4rem}}
 h2{{font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 1rem;color:var(--o);line-height:1.12;font-weight:700}}
 .serv{{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}}
-.serv .foto{{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px #0007}}
+.serv .foto{{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px #0007;transition:opacity .35s}}
+.serv .foto.cambia{{opacity:.15}}
 .cards{{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}}
-.card{{background:#fff;border:1px solid #eceef1;border-radius:var(--r);padding:1.4rem;transition:border-color .2s,box-shadow .2s}}
-.card:hover{{border-color:var(--c);box-shadow:0 16px 30px -22px var(--c)}}
+.card{{display:flex;flex-direction:column;background:#fff;border:1px solid #eceef1;border-radius:var(--r);padding:1.4rem;text-decoration:none;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s,background .25s}}
+.card:hover,.card.activa{{border-color:var(--c);box-shadow:0 22px 40px -26px var(--c);transform:translateY(-4px)}}
+.card.activa{{background:var(--l)}}
+.pedir{{margin-top:auto;padding-top:.9rem;display:inline-flex;align-items:center;gap:.4rem;color:var(--c);font-weight:600;font-size:.88rem}}
+.pedir .ic{{width:16px;height:16px}}.pedir .ic:last-child{{transition:transform .25s}}.card:hover .pedir .ic:last-child{{transform:translateX(5px)}}
 .card h3{{margin:.7rem 0 .25rem;color:var(--o);font-size:1.08rem}}.card p{{margin:0;color:#6b7280;font-size:.95rem}}
 .num{{font-weight:700;color:var(--c);font-size:.8rem;letter-spacing:.08em}}
 .galeria{{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem;margin-top:2rem}}
-.galeria img{{width:100%;height:320px;object-fit:cover;border-radius:var(--r)}}
+.gi{{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:var(--r)}}
+.galeria img{{width:100%;height:320px;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}}.gi:hover img{{transform:scale(1.07)}}
 .oscuro{{background:var(--o);color:#fff}}.oscuro h2{{color:#fff}}.oscuro .eti{{color:var(--a)}}
 .razones{{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}}
+.razon{{padding:1.4rem;border-radius:var(--r);border:1px solid #ffffff14;background:#ffffff08;transition:background .25s,transform .25s}}.razon:hover{{background:#ffffff14;transform:translateY(-4px)}}
 .razon .ic{{width:34px;height:34px;color:var(--a)}}.razon h3{{margin:.8rem 0 .3rem;font-size:1.15rem}}.razon p{{margin:0;color:#ffffffb3}}
 .resena{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;background:var(--l);border-radius:24px;padding:2.2rem 2.4rem}}
 .estrellas{{display:flex;gap:.2rem;color:#f59e0b}}.estrellas .ic{{width:22px;height:22px;fill:currentColor}}
@@ -179,7 +209,7 @@ footer{{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}}
  nav>a:not(.btn){{display:none}}
  .serv,.donde{{grid-template-columns:1fr}}.serv .foto{{aspect-ratio:16/10}}
  .razones{{grid-template-columns:1fr;gap:1.5rem}}.franja .w{{grid-template-columns:1fr;gap:.7rem}}
- .galeria{{grid-template-columns:1fr 1fr}}.galeria img{{height:200px}}.galeria img:first-child{{grid-column:1/-1}}
+ .galeria{{grid-template-columns:1fr 1fr}}.galeria img{{height:200px}}.gi:first-child{{grid-column:1/-1}}.flota{{display:none}}
 }}
 @media(max-width:600px){{
  nav .btn{{display:none}}.cards{{grid-template-columns:1fr}}
@@ -194,7 +224,7 @@ footer{{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}}
 <nav><a href="#servicios">{b('Servicios','Services') if not comida else b('Menú','Menu')}</a><a href="#contacto">{b('Contacto','Contact')}</a>
 <button class="idioma" onclick="document.body.classList.toggle('en');document.documentElement.lang=document.body.classList.contains('en')?'en':'es'">ES · EN</button>
 <a class="btn p" href="tel:{tel}">{icono('tel')}{b('Llamar','Call')}</a></nav></div></header>
-<div class="hero"><div class="w">
+<div class="hero"><div class="bg"></div><div class="w">
 <div class="chips"><span class="chip">{icono('pin')}{e(ciudad)}</span><span class="chip">{icono('habla')}{b('Se habla español','English & Español')}</span></div>
 <h1>{e(nombre)}</h1>
 {b(p['lema_es'], p['lema_en'], 'p', 'lema')}
@@ -206,13 +236,14 @@ footer{{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}}
 <div>{icono('rayo')}{b('Respuesta rápida por WhatsApp','Quick replies on WhatsApp')}</div>
 <div>{icono('pin')}{b('Servimos ' + zona, 'Serving ' + zona_en)}</div></div></div>
 <section id="servicios"><div class="w serv">
-<img class="foto" src="{chica(f[1])}" alt="" loading="lazy">
+<img class="foto" id="fotoserv" src="{chica(f[1])}" alt="">
 <div><span class="eti">{b('Servicios','Services') if not comida else b('Nuestro menú','Our menu')}</span>{b(t_serv[0], t_serv[1], 'h2')}
 <div class="cards">{servicios}</div></div></div></section>
 <section class="oscuro"><div class="w"><span class="eti">{b('Por qué elegirnos','Why choose us')}</span>{b('Clientes que vuelven, y por algo será','Customers keep coming back, for good reason','h2')}
 <div class="razones">{razones}</div></div></section>
 <section><div class="w"><span class="eti">{b('Galería','Gallery')}</span>{b(t_gal[0], t_gal[1], 'h2')}
 <div class="galeria">{galeria}</div>
+<dialog class="caja" id="caja"><img alt=""><button aria-label="Cerrar">×</button></dialog>
 <div class="resena" style="margin-top:2.5rem"><div><div class="estrellas">{icono('estrella')*5}</div>{b('¿Ya nos conoce? Cuéntelo en Google','Know us already? Tell others on Google','h3')}</div>
 <a class="btn p" href="{resenas}" target="_blank" rel="noopener">{b('Ver y dejar reseñas','See and leave reviews')}{icono('flecha')}</a></div></div></section>
 <section id="contacto" style="padding-top:0"><div class="w donde"><div><span class="eti">{b('Visítenos','Visit us')}</span>
@@ -228,7 +259,27 @@ footer{{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}}
 <div class="acc"><a class="btn blanco" href="tel:{tel}">{icono('tel')}{tel_txt or b('Llamar','Call')}</a><a class="btn wa" href="https://wa.me/{wa}">{icono('wa')}WhatsApp</a></div>
 </div></div></section>
 <footer><div class="w">© {e(nombre)} · {e(direccion)}</div></footer>
+<a class="flota" href="https://wa.me/{wa}?text={urllib.parse.quote('Hola, vi su página web y quisiera información.')}" target="_blank" rel="noopener"><span class="bur">{b('¿Le ayudamos? Escríbanos','Need help? Message us')}</span><span class="bola">{icono('wa')}</span></a>
 <div class="movil"><a class="btn p" href="tel:{tel}">{icono('tel')}{b('Llamar','Call')}</a><a class="btn wa" href="https://wa.me/{wa}">{icono('wa')}WhatsApp</a></div>
+<script>
+(function(){{
+var h=document.querySelector('header');addEventListener('scroll',function(){{h.classList.toggle('sombra',scrollY>10)}},{{passive:true}});
+var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!quieto){{
+ var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('ver');io.unobserve(x.target)}}}})}},{{threshold:.12}});
+ document.querySelectorAll('section h2,.card,.razon,.gi,.resena,.dato,.mapa,.cierre,.serv .foto').forEach(function(el,i){{el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)}});
+}}
+var foto=document.getElementById('fotoserv'),cards=[].slice.call(document.querySelectorAll('.card')),toco=false,n=0;
+function pon(c){{if(c.classList.contains('activa'))return;cards.forEach(function(x){{x.classList.remove('activa')}});c.classList.add('activa');
+ foto.classList.add('cambia');setTimeout(function(){{foto.src=c.dataset.foto;foto.classList.remove('cambia')}},250)}}
+cards.forEach(function(c){{new Image().src=c.dataset.foto;['mouseenter','focus'].forEach(function(ev){{c.addEventListener(ev,function(){{toco=true;pon(c)}})}})}});
+if(!quieto)setInterval(function(){{if(toco||!cards.length)return;n=(n+1)%cards.length;pon(cards[n])}},3500);
+var caja=document.getElementById('caja');
+document.querySelectorAll('.gi').forEach(function(g){{g.addEventListener('click',function(){{caja.querySelector('img').src=g.dataset.grande;caja.showModal()}})}});
+caja.addEventListener('click',function(){{caja.close()}});
+var fl=document.querySelector('.flota');setTimeout(function(){{fl.classList.add('hola');setTimeout(function(){{fl.classList.remove('hola')}},5000)}},4000);
+}})();
+</script>
 </body></html>"""
 
 if __name__ == "__main__":
