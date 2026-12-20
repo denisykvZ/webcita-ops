@@ -314,3 +314,19 @@ def tipo_de(nombre, sector="", web=""):
             if re.search(pat, texto):
                 return tipo
     return POR_SECTOR.get(sector, "construccion")
+
+# Paletas alternativas por familia: cada negocio coge una según su nombre
+PALETAS_ALT = {
+    P_ROJO: [P_ROJO, ("#15803d", "#0f2417", "#f0fdf4", "#facc15"), ("#1d4ed8", "#0b1736", "#eff6ff", "#fbbf24"),
+             ("#be123c", "#2a0a12", "#fff1f2", "#fbbf24"), ("#a16207", "#1f1405", "#fefce8", "#f97316")],
+    P_CAFE: [P_CAFE, ("#065f46", "#04211a", "#ecfdf5", "#fbbf24"), ("#9f1239", "#250812", "#fff1f2", "#f59e0b")],
+    P_ROSA: [P_ROSA, ("#7c3aed", "#1e1033", "#f5f3ff", "#f0abfc"), ("#0f766e", "#062521", "#f0fdfa", "#fcd34d")],
+    P_NEGRO: [P_NEGRO, ("#2563eb", "#0a0f1c", "#f1f5f9", "#60a5fa"), ("#b91c1c", "#0d0d0d", "#fafafa", "#fbbf24")],
+    P_TALLER: [P_TALLER, ("#2563eb", "#0b1220", "#f1f5f9", "#facc15"), ("#ea580c", "#111111", "#fafaf9", "#fde047")],
+    P_OBRA: [P_OBRA, ("#1e40af", "#0b1530", "#f8fafc", "#f59e0b"), ("#15803d", "#0f1f14", "#f7faf7", "#fbbf24"),
+             ("#334155", "#0f172a", "#f8fafc", "#f97316")],
+    P_VERDE: [P_VERDE, ("#4d7c0f", "#1a2e05", "#f7fee7", "#fde047"), ("#047857", "#022c22", "#ecfdf5", "#fbbf24")],
+    P_AZUL: [P_AZUL, ("#4338ca", "#14123a", "#eef2ff", "#5eead4"), ("#0f766e", "#042f2e", "#f0fdfa", "#fbbf24")],
+}
+_INDUSTRIAL = ["clasico", "dividido", "audaz", "audaz"]
+ESTILOS = {t: _INDUSTRIAL for t in ("barberia", "taller", "llantas", "autopartes", "autos", "construccion", "techos", "cercas")}
