@@ -49,3 +49,10 @@ Días 1–3 del plan de 30 días: marca e infraestructura.
 - Demos: publicación automática con Cloudflare Pages conectado a GitHub (webcita-demos-git → demos.webcita.com).
 - Pendiente: Stripe.
 - 18/12 noche: rediseño de webcita.com (ejemplos, precio, garantía, preguntas) y de la plantilla de demos. Un solo proyecto Pages (webcita-demos-git, build `scripts/publicar.sh` → `publico/`) sirve webcita.com y demos.webcita.com.
+
+## 20/12/2026: demos de mejor calidad
+- Plantilla nueva (webs/generar.py): foto de cabecera a pantalla completa con el nombre del negocio, servicios con foto, galería, enlace a reseñas de Google, mapa y llamada final. Fotos libres de Unsplash alojadas en `webs/fotos/` y publicadas en `/_f/`.
+- 27 tipos de negocio (webs/tipos.py) detectados por el nombre: taquería, mariscos, cafetería, barbería, llantas, yonke, techos, cercas… cada uno con sus textos, servicios, colores y fotos.
+- Filtro de prospectos (scripts/revisar.py), aplicado también en cada tanda nueva: fuera los que no tienen web propia (Booksy, LinkedIn…), la web es de otro negocio, están en México, o son seguros/ingenierías/galerías/clínicas. 31 descartados (incluidos 2 duplicados); quedan **60 demos buenas**.
+- La barra de la demo avisa de que fotos y textos son de muestra y que la versión final lleva los suyos.
+- Siguiente mejora posible: sacar fotos, horario y servicios reales de la web actual de cada negocio desde el servidor.

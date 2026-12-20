@@ -1,0 +1,10 @@
+{
+ "nombre": "Taquería La Esquina",
+ "tipo": "taqueria",
+ "ciudad": "San Antonio, TX",
+ "telefono": "2105550187",
+ "direccion": "San Antonio, TX",
+ "horario": [
+  "Lun–Dom 8:00–22:00 / Mon–Sun 8am–10pm"
+ ]
+}

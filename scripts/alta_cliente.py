@@ -8,10 +8,10 @@ Uso (en el servidor):  python3 scripts/alta_cliente.py <slug-de-la-demo> [--domi
 - Anota el alta en registro/clientes.csv.
 Necesita CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID en el entorno.
 """
-import argparse, csv, datetime, glob, json, os, pathlib, subprocess, sys, urllib.request
+import argparse, csv, datetime, glob, json, os, pathlib, shutil, subprocess, sys, urllib.request
 sys.path.insert(0, "scripts"); sys.path.insert(0, "webs")
-from generar import generar
-from generar_demos import PLANTILLAS, slug as hacer_slug
+from generar import generar, completar
+from generar_demos import perfil_de
 
 API = "https://api.cloudflare.com/client/v4"
 
@@ -32,13 +32,16 @@ def buscar_prospecto(s):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("slug"); ap.add_argument("--dominio"); ap.add_argument("--cambios")
     a = ap.parse_args(); f = buscar_prospecto(a.slug)
-    p = PLANTILLAS.get(f["sector"], PLANTILLAS["construccion"])
-    perfil = {"nombre": f["nombre"], "sector": f["sector"], "ciudad": f["ciudad"], "telefono": f.get("telefono", ""),
-              "direccion": f.get("direccion") or f["ciudad"], "zona": f["ciudad"] + " y alrededores",
-              **{k: v for k, v in p.items() if k != "servicios"}, "servicios": [{"es": x, "en": y} for x, y in p["servicios"]]}
+    perfil = perfil_de(f)
     if a.cambios: perfil.update(json.load(open(a.cambios, encoding="utf-8")))
     out = pathlib.Path("clientes") / a.slug; out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(generar(perfil, demo=False), encoding="utf-8")
+    # La web del cliente lleva sus propias copias de las fotos (no depende de demos.webcita.com)
+    (out / "_f").mkdir(exist_ok=True)
+    for foto in completar(perfil)["fotos"]:
+        for suf in ("", "-s"):
+            origen = pathlib.Path("webs/fotos") / f"{foto}{suf}.jpg"
+            if origen.exists(): shutil.copy(origen, out / "_f" / origen.name)
     json.dump(perfil, open(out / "perfil.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     proyecto = ("c-" + a.slug)[:58]; cuenta = os.environ["CLOUDFLARE_ACCOUNT_ID"]
     r = cf("POST", f"/accounts/{cuenta}/pages/projects", {"name": proyecto, "production_branch": "main"})
