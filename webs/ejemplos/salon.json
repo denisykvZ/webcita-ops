@@ -1,0 +1,10 @@
+{
+ "nombre": "Salón Bella Luna",
+ "tipo": "salon",
+ "ciudad": "Phoenix, AZ",
+ "telefono": "6025550123",
+ "direccion": "Phoenix, AZ",
+ "horario": [
+  "Mar–Sáb 9:00–19:00 / Tue–Sat 9am–7pm"
+ ]
+}

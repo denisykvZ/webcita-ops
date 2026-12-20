@@ -5,4 +5,5 @@ set -e
 rm -rf publico && mkdir publico
 cp -r demos/. publico/
 cp -r sitio/. publico/
+mkdir -p publico/_f && cp webs/fotos/*.jpg publico/_f/
 echo "publico: $(ls publico | wc -l) entradas"

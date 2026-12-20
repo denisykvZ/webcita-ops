@@ -2,92 +2,169 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La Moon | Miami</title>
-<meta name="description" content="Sabor casero, como en casa · Miami"><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Sabor latino a la parrilla. La Moon, Miami."><meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="La Moon"><meta property="og:description" content="Sabor latino a la parrilla"><meta property="og:image" content="/_f/grill1.jpg">
+<meta name="theme-color" content="#111111">
+<link rel="preload" as="image" href="/_f/grill1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--c:#c2410c;--o:#3b0a0a;--l:#fffbeb;--a:#facc15}
+:root{--c:#b45309;--o:#111111;--l:#f7f5f2;--a:#f59e0b;--r:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;line-height:1.6;background:#fff}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
 body.en [lang=es],body:not(.en) [lang=en]{display:none}
-a{color:inherit}.w{max-width:1080px;margin:auto;padding:0 1.25rem}
-.demo{background:#111827;color:#f9fafb;font-size:.88rem;text-align:center;padding:.55rem 1rem}
+a{color:inherit}img{display:block;max-width:100%}.w{max-width:1140px;margin:auto;padding:0 1.25rem}
+h1,h2,.marca{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+.demo{background:#0b0b0f;color:#e5e7eb;font-size:.82rem;padding:.5rem 0;text-align:center}
 .demo a{color:var(--a);font-weight:700;text-decoration:none;white-space:nowrap}
-header{position:sticky;top:0;z-index:5;background:#ffffffe6;backdrop-filter:blur(8px);border-bottom:1px solid #0000000d}
-header .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
-.marca{font-weight:800;font-size:1.15rem;color:var(--o);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-nav{display:flex;align-items:center;gap:.6rem}
-.idioma{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:.35rem .8rem;cursor:pointer;font:inherit;font-size:.85rem;font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:12px;text-decoration:none;font-weight:700;border:0;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}.btn .ic{width:20px;height:20px}
-.p{background:var(--c);color:#fff;box-shadow:0 8px 20px -8px var(--c)}.wa{background:#16a34a;color:#fff}.s{background:#fff;color:var(--o);border:1px solid #e5e7eb}
-nav .btn{padding:.5rem .9rem;font-size:.9rem}
-.hero{background:radial-gradient(circle at 85% 20%,var(--l),transparent 55%),linear-gradient(180deg,var(--l),#fff);overflow:hidden}
-.hero .w{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:2rem;padding-top:3.5rem;padding-bottom:3.5rem}
-.chip{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:.3rem .8rem;font-size:.85rem;font-weight:600;color:var(--o)}
-.chip .ic{width:16px;height:16px;color:var(--c)}
-h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.08;margin:1rem 0;color:var(--o);letter-spacing:-.03em}
-.lead{font-size:1.15rem;color:#4b5563;max-width:34rem}
-.acc{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
-.ilus{width:100%;max-width:400px;margin:auto;display:block}
-.franja{background:var(--o);color:#fff}.franja .w{display:flex;flex-wrap:wrap;justify-content:space-around;gap:1rem;padding-top:1.1rem;padding-bottom:1.1rem;font-weight:600}
-.franja .w>span{display:flex;align-items:center;gap:.5rem}.franja .ic{width:20px;height:20px;color:var(--a)}
-section{padding:4.5rem 0}
-.tit{text-align:center;max-width:40rem;margin:0 auto 2.5rem}
-.tit small{color:var(--c);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
-h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin:.3rem 0;color:var(--o);letter-spacing:-.02em;line-height:1.2}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
-.card{background:#fff;border:1px solid #eef0f3;border-radius:18px;padding:1.6rem;box-shadow:0 10px 30px -18px #0f172a40}
-.card h3{margin:.6rem 0 .3rem;color:var(--o);font-size:1.2rem}.card p{margin:0;color:#6b7280}
-.num{font-weight:800;color:var(--c);background:var(--l);display:inline-block;border-radius:10px;padding:.25rem .6rem;font-size:.9rem}
-.gris{background:#f8fafc}
-.razones{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
-.razon{display:flex;gap:.9rem}.razon .ic{flex:none;width:30px;height:30px;color:var(--c)}
-.razon h3{margin:0;color:var(--o);font-size:1.1rem}.razon p{margin:.2rem 0 0;color:#6b7280}
-.donde{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:center}
-.mapa{width:100%;height:320px;border:0;border-radius:18px;background:var(--l)}
-.dato{display:flex;gap:.7rem;align-items:flex-start;margin:.9rem 0}.dato .ic{flex:none;width:22px;height:22px;color:var(--c);margin-top:.2rem}
-.cierre{background:linear-gradient(135deg,var(--c),var(--o));color:#fff;text-align:center;border-radius:28px;padding:3.5rem 1.5rem}
-.cierre h2{color:#fff}.cierre p{opacity:.9}.cierre .acc{justify-content:center}
-footer{color:#6b7280;font-size:.88rem;padding:2rem 0 6rem;text-align:center}
+header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid #0000000f}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.marca{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.2rem;color:var(--o);text-decoration:none;min-width:0}
+.marca span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mono{flex:none;width:38px;height:38px;border-radius:11px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:1.1rem}
+nav{display:flex;align-items:center;gap:1.3rem;font-size:.95rem;font-weight:500}nav>a:not(.btn){text-decoration:none;color:#374151}nav>a:not(.btn):hover{color:var(--c)}
+.idioma{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:.35rem .8rem;cursor:pointer;font:inherit;font-size:.82rem;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.45rem;border-radius:12px;text-decoration:none;font-weight:600;border:0;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}.btn .ic{width:19px;height:19px}
+.p{background:var(--c);color:#fff;box-shadow:0 10px 24px -10px var(--c)}.wa{background:#1fa855;color:#fff}
+.s{background:#ffffff1f;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(4px)}.blanco{background:#fff;color:var(--o)}
+nav .btn{padding:.55rem 1rem;font-size:.9rem}
+.hero{position:relative;overflow:hidden;min-height:min(86vh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--o)}
+.hero .bg{position:absolute;inset:0;background:url("/_f/grill1.jpg") center/cover no-repeat;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes sube{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .w>*{animation:sube .8s cubic-bezier(.2,.7,.2,1) both}.hero .w>*:nth-child(2){animation-delay:.1s}.hero .w>*:nth-child(3){animation-delay:.2s}.hero .w>*:nth-child(4){animation-delay:.3s}.hero .w>*:nth-child(5){animation-delay:.4s}
+.hero .p{position:relative;overflow:hidden}.hero .p:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:brillo 3.5s 1.5s infinite}
+@keyframes brillo{0%{left:-60%}35%,100%{left:130%}}
+header.sombra{box-shadow:0 8px 30px -12px #0003}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.ver{opacity:1;transform:none}
+.flota{position:fixed;right:1.4rem;bottom:1.4rem;z-index:30;display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.flota .bur{background:#fff;color:#111;border-radius:14px;padding:.55rem .9rem;font-size:.88rem;font-weight:600;box-shadow:0 12px 30px -10px #0005;opacity:0;transform:translateX(10px);transition:.3s}
+.flota:hover .bur,.flota.hola .bur{opacity:1;transform:none}
+.flota .bola{position:relative;width:60px;height:60px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px #1fa855}
+.flota .bola .ic{width:28px;height:28px}.flota .bola:before{content:"";position:absolute;inset:0;border-radius:50%;background:#1fa855;animation:pulso 2.4s infinite;z-index:-1}
+@keyframes pulso{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+dialog.caja{border:0;padding:0;background:transparent;max-width:min(92vw,1100px)}dialog.caja::backdrop{background:#000c;backdrop-filter:blur(4px)}
+dialog.caja img{max-height:86vh;border-radius:16px}dialog.caja button{position:absolute;top:.6rem;right:.6rem;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111111f2 0%,#111111b3 45%,#11111133 100%),linear-gradient(0deg,#111111cc,transparent 50%)}
+.hero .w{position:relative;width:100%;padding-top:5rem;padding-bottom:4.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;padding:.35rem .85rem;font-size:.85rem;font-weight:500;backdrop-filter:blur(4px)}
+.chip .ic{width:15px;height:15px;color:var(--a)}
+h1{font-size:clamp(2.5rem,6.5vw,4.6rem);line-height:1.02;margin:1.1rem 0 .6rem;max-width:14ch;font-weight:700}
+.lema{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:600;color:var(--a);margin:0 0 .6rem}
+.lead{font-size:1.1rem;color:#ffffffd9;max-width:36rem;margin:0}
+.acc{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+.franja{background:var(--l);border-bottom:1px solid #0000000a}.franja .w{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-top:1.3rem;padding-bottom:1.3rem}
+.franja .w>div{display:flex;align-items:center;gap:.75rem;font-weight:600;color:var(--o);font-size:.95rem}
+.franja .ic{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:#fff;color:var(--c);box-shadow:0 4px 14px -8px #0003}
+section{padding:5.5rem 0}
+.eti{display:inline-block;color:var(--c);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;margin-bottom:.4rem}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 1rem;color:var(--o);line-height:1.12;font-weight:700}
+.serv{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
+.serv .foto{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px #0007;transition:opacity .35s}
+.serv .foto.cambia{opacity:.15}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid #eceef1;border-radius:var(--r);padding:1.4rem;text-decoration:none;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s,background .25s}
+.card:hover,.card.activa{border-color:var(--c);box-shadow:0 22px 40px -26px var(--c);transform:translateY(-4px)}
+.card.activa{background:var(--l)}
+.pedir{margin-top:auto;padding-top:.9rem;display:inline-flex;align-items:center;gap:.4rem;color:var(--c);font-weight:600;font-size:.88rem}
+.pedir .ic{width:16px;height:16px}.pedir .ic:last-child{transition:transform .25s}.card:hover .pedir .ic:last-child{transform:translateX(5px)}
+.card h3{margin:.7rem 0 .25rem;color:var(--o);font-size:1.08rem}.card p{margin:0;color:#6b7280;font-size:.95rem}
+.num{font-weight:700;color:var(--c);font-size:.8rem;letter-spacing:.08em}
+.galeria{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem;margin-top:2rem}
+.gi{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:var(--r)}
+.galeria img{width:100%;height:320px;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.gi:hover img{transform:scale(1.07)}
+.oscuro{background:var(--o);color:#fff}.oscuro h2{color:#fff}.oscuro .eti{color:var(--a)}
+.razones{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}
+.razon{padding:1.4rem;border-radius:var(--r);border:1px solid #ffffff14;background:#ffffff08;transition:background .25s,transform .25s}.razon:hover{background:#ffffff14;transform:translateY(-4px)}
+.razon .ic{width:34px;height:34px;color:var(--a)}.razon h3{margin:.8rem 0 .3rem;font-size:1.15rem}.razon p{margin:0;color:#ffffffb3}
+.resena{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;background:var(--l);border-radius:24px;padding:2.2rem 2.4rem}
+.estrellas{display:flex;gap:.2rem;color:#f59e0b}.estrellas .ic{width:22px;height:22px;fill:currentColor}
+.resena h3{margin:.4rem 0 0;font-family:Fraunces,Georgia,serif;font-size:1.5rem;color:var(--o)}
+.donde{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:center}
+.mapa{width:100%;height:380px;border:0;border-radius:24px;background:var(--l)}
+.dato{display:flex;gap:.8rem;align-items:flex-start;margin:1.1rem 0;font-size:1.05rem}.dato .ic{flex:none;width:22px;height:22px;color:var(--c);margin-top:.2rem}
+.dato ul{margin:0;padding:0;list-style:none}
+.cierre{position:relative;overflow:hidden;color:#fff;text-align:center;border-radius:28px;padding:4.5rem 1.5rem;background:var(--o) url("/_f/grill2-s.jpg") center/cover}
+.cierre:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#b45309e6,#111111f0)}
+.cierre>*{position:relative}.cierre h2{color:#fff}.cierre p{opacity:.9;margin:0 auto;max-width:32rem}.cierre .acc{justify-content:center}
+footer{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}
 .movil{display:none}
-@media(max-width:760px){
- .hero .w{grid-template-columns:1fr;padding-top:2rem;text-align:left}.ilus{max-width:240px}
- nav .btn{display:none}.donde{grid-template-columns:1fr}
- .movil{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:.6rem;right:.6rem;bottom:.6rem;z-index:9}
- .movil .btn{justify-content:center;box-shadow:0 10px 25px -8px #0006}
+@media(max-width:860px){
+ nav>a:not(.btn){display:none}
+ .serv,.donde{grid-template-columns:1fr}.serv .foto{aspect-ratio:16/10}
+ .razones{grid-template-columns:1fr;gap:1.5rem}.franja .w{grid-template-columns:1fr;gap:.7rem}
+ .galeria{grid-template-columns:1fr 1fr}.galeria img{height:200px}.gi:first-child{grid-column:1/-1}.flota{display:none}
+}
+@media(max-width:600px){
+ nav .btn{display:none}.cards{grid-template-columns:1fr}
+ .hero{min-height:0}.hero .w{padding-top:3.5rem;padding-bottom:3rem}.hero:before{background:linear-gradient(0deg,#111111f5 15%,#11111199)}
+ .acc .btn{flex:1}section{padding:3.8rem 0}.resena{padding:1.6rem}
+ .movil{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:.6rem;right:.6rem;bottom:.6rem;z-index:30}
+ .movil .btn{box-shadow:0 10px 25px -8px #0008}
 }
 </style></head>
-<body><div class="demo"><span><span lang="es">Vista previa de su nueva web, preparada por Webcita para La Moon.</span><span lang="en">Preview of your new website, prepared by Webcita for La Moon.</span></span> <a href="mailto:hola@webcita.com?subject=Quiero%20publicar%20la%20web%20de%20La%20Moon"><span><span lang="es">Publicarla por $39/mes →</span><span lang="en">Publish it for $39/mo →</span></span></a></div>
-<header><div class="w"><div class="marca">La Moon</div>
-<nav><button class="idioma" onclick="document.body.classList.toggle('en')">ES · EN</button>
+<body><div class="demo"><div class="w"><span><span lang="es">Vista previa preparada por Webcita para La Moon. Fotos y textos de muestra: en la versión final ponemos los suyos.</span><span lang="en">Preview prepared by Webcita for La Moon. Sample photos and text: the final version uses yours.</span></span> <a href="mailto:hola@webcita.com?subject=Quiero%20publicar%20la%20web%20de%20La%20Moon"><span><span lang="es">Publicarla por $39/mes</span><span lang="en">Publish it for $39/mo</span></span> →</a></div></div>
+<header><div class="w"><a class="marca" href="#"><span class="mono">L</span><span>La Moon</span></a>
+<nav><a href="#servicios"><span><span lang="es">Menú</span><span lang="en">Menu</span></span></a><a href="#contacto"><span><span lang="es">Contacto</span><span lang="en">Contact</span></span></a>
+<button class="idioma" onclick="document.body.classList.toggle('en');document.documentElement.lang=document.body.classList.contains('en')?'en':'es'">ES · EN</button>
 <a class="btn p" href="tel:+13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><span lang="es">Llamar</span><span lang="en">Call</span></span></a></nav></div></header>
-<div class="hero"><div class="w"><div>
-<span class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Miami</span>
-<h1><span lang="es">Sabor casero, como en casa</span><span lang="en">Homemade flavor</span></h1>
-<p class="lead"><span lang="es">Comida preparada con cariño. Pide por teléfono o WhatsApp.</span><span lang="en">Food made with love. Order by phone or WhatsApp.</span></p>
+<div class="hero"><div class="bg"></div><div class="w">
+<div class="chips"><span class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Miami</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span><span lang="es">Se habla español</span><span lang="en">English &amp; Español</span></span></span></div>
+<h1>La Moon</h1>
+<p class="lema"><span lang="es">Sabor latino a la parrilla</span><span lang="en">Latin flavor off the grill</span></p>
+<p class="lead"><span lang="es">Carnes asadas, platos típicos y porciones generosas para compartir.</span><span lang="en">Grilled meats, traditional dishes and generous portions to share.</span></p>
 <div class="acc"><a class="btn p" href="tel:+13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><span lang="es">Llamar ahora</span><span lang="en">Call now</span></span></a>
-<a class="btn wa" href="https://wa.me/13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg>WhatsApp</a></div></div>
-<svg class="ilus" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="170" fill="#facc15" opacity=".25"/><circle cx="300" cy="90" r="40" fill="#facc15" opacity=".5"/><ellipse cx="200" cy="250" rx="130" ry="30" fill="#3b0a0a" opacity=".15"/><path d="M80 210a120 70 0 0 0 240 0z" fill="#fff" stroke="#3b0a0a" stroke-width="6"/><path d="M120 205c20-40 60-55 80-55s60 15 80 55" fill="#facc15"/><circle cx="160" cy="185" r="12" fill="#c2410c"/><circle cx="210" cy="172" r="10" fill="#16a34a"/><circle cx="245" cy="190" r="12" fill="#c2410c"/><path d="M150 130c0-20 15-20 15-40M200 125c0-20 15-20 15-40M250 130c0-20 15-20 15-40" stroke="#3b0a0a" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/></svg></div></div>
+<a class="btn wa" href="https://wa.me/13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg>WhatsApp</a></div></div></div>
 <div class="franja"><div class="w">
-<span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg><span><span lang="es">Se habla español</span><span lang="en">We speak Spanish</span></span></span>
-<span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><span lang="es">Respuesta rápida</span><span lang="en">Quick response</span></span></span>
-<span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><span lang="es">Servimos Miami y alrededores</span><span lang="en">Serving Miami and nearby</span></span></span></div></div>
-<section><div class="w"><div class="tit"><small><span><span lang="es">Servicios</span><span lang="en">Services</span></span></small><h2><span lang="es">Lo que hacemos por usted</span><span lang="en">What we do for you</span></h2></div>
-<div class="cards"><div class="card"><div class="num">01</div><h3><span lang="es">Menú del día</span><span lang="en">Daily specials</span></h3><p><span lang="es">Platillos caseros que cambian cada día.</span><span lang="en">Homemade dishes that change daily.</span></p></div><div class="card"><div class="num">02</div><h3><span lang="es">Para llevar</span><span lang="en">Takeout</span></h3><p><span lang="es">Pida por teléfono y pase a recoger.</span><span lang="en">Call ahead and pick up.</span></p></div><div class="card"><div class="num">03</div><h3><span lang="es">Eventos</span><span lang="en">Catering</span></h3><p><span lang="es">Comida para fiestas y reuniones.</span><span lang="en">Food for parties and gatherings.</span></p></div></div></div></section>
-<section class="gris"><div class="w"><div class="tit"><small><span><span lang="es">Por qué elegirnos</span><span lang="en">Why choose us</span></span></small><h2><span lang="es">Clientes que vuelven</span><span lang="en">Customers who come back</span></h2></div>
-<div class="razones"><div class="razon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg><div><h3><span lang="es">Hecho en casa</span><span lang="en">Made from scratch</span></h3><p><span lang="es">Recetas de toda la vida.</span><span lang="en">Family recipes.</span></p></div></div><div class="razon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg><div><h3><span lang="es">Pedidos rápidos</span><span lang="en">Quick orders</span></h3><p><span lang="es">Llame o escriba por WhatsApp.</span><span lang="en">Call or text on WhatsApp.</span></p></div></div><div class="razon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg><div><h3><span lang="es">Para toda la familia</span><span lang="en">For the whole family</span></h3><p><span lang="es">Porciones generosas y buen precio.</span><span lang="en">Generous portions, fair prices.</span></p></div></div></div></div></section>
-<section><div class="w donde"><div><small style="color:var(--c);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem"><span><span lang="es">Visítenos</span><span lang="en">Visit us</span></span></small>
+<div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span><span lang="es">Atención en español e inglés</span><span lang="en">Service in Spanish and English</span></span></div>
+<div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><span lang="es">Respuesta rápida por WhatsApp</span><span lang="en">Quick replies on WhatsApp</span></span></div>
+<div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><span lang="es">Servimos Miami y alrededores</span><span lang="en">Serving Miami and nearby areas</span></span></div></div></div>
+<section id="servicios"><div class="w serv">
+<img class="foto" id="fotoserv" src="/_f/grill2-s.jpg" alt="">
+<div><span class="eti"><span><span lang="es">Nuestro menú</span><span lang="en">Our menu</span></span></span><h2><span lang="es">Lo que ofrecemos</span><span lang="en">What we offer</span></h2>
+<div class="cards"><a class="card activa" href="https://wa.me/13058606209?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20Parrilla" target="_blank" rel="noopener" data-foto="/_f/grill2-s.jpg"><span class="num">01</span><h3><span lang="es">Parrilla</span><span lang="en">Grill</span></h3><p><span lang="es">Carnes asadas al carbón.</span><span lang="en">Charcoal-grilled meats.</span></p><span class="pedir"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg><span><span lang="es">Pedir por WhatsApp</span><span lang="en">Order on WhatsApp</span></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card" href="https://wa.me/13058606209?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20Platos%20t%C3%ADpicos" target="_blank" rel="noopener" data-foto="/_f/rest4-s.jpg"><span class="num">02</span><h3><span lang="es">Platos típicos</span><span lang="en">Traditional plates</span></h3><p><span lang="es">Recetas de la tierra, como en casa.</span><span lang="en">Recipes from back home.</span></p><span class="pedir"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg><span><span lang="es">Pedir por WhatsApp</span><span lang="en">Order on WhatsApp</span></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card" href="https://wa.me/13058606209?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20Para%20llevar" target="_blank" rel="noopener" data-foto="/_f/rest2-s.jpg"><span class="num">03</span><h3><span lang="es">Para llevar</span><span lang="en">Takeout</span></h3><p><span lang="es">Pida por teléfono y pase a recoger.</span><span lang="en">Call ahead and pick up.</span></p><span class="pedir"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg><span><span lang="es">Pedir por WhatsApp</span><span lang="en">Order on WhatsApp</span></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card" href="https://wa.me/13058606209?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20Celebraciones" target="_blank" rel="noopener" data-foto="/_f/grill1-s.jpg"><span class="num">04</span><h3><span lang="es">Celebraciones</span><span lang="en">Celebrations</span></h3><p><span lang="es">Cumpleaños, reuniones y grupos.</span><span lang="en">Birthdays, gatherings and groups.</span></p><span class="pedir"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg><span><span lang="es">Pedir por WhatsApp</span><span lang="en">Order on WhatsApp</span></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></div></section>
+<section class="oscuro"><div class="w"><span class="eti"><span><span lang="es">Por qué elegirnos</span><span lang="en">Why choose us</span></span></span><h2><span lang="es">Clientes que vuelven, y por algo será</span><span lang="en">Customers keep coming back, for good reason</span></h2>
+<div class="razones"><div class="razon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg><h3><span lang="es">Hecho al momento</span><span lang="en">Made to order</span></h3><p><span lang="es">Cocinamos cuando usted pide, no antes.</span><span lang="en">We cook when you order, not before.</span></p></div><div class="razon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg><h3><span lang="es">Pedidos fáciles</span><span lang="en">Easy ordering</span></h3><p><span lang="es">Llame o escriba por WhatsApp y pase a recoger.</span><span lang="en">Call or text on WhatsApp and pick up.</span></p></div><div class="razon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg><h3><span lang="es">Se habla español</span><span lang="en">Bilingual</span></h3><p><span lang="es">Le atendemos en español o en inglés.</span><span lang="en">We serve you in English or Spanish.</span></p></div></div></div></section>
+<section><div class="w"><span class="eti"><span><span lang="es">Galería</span><span lang="en">Gallery</span></span></span><h2><span lang="es">Con ganas de probarlo</span><span lang="en">Come hungry</span></h2>
+<div class="galeria"><button class="gi" data-grande="/_f/rest4.jpg" aria-label="Ampliar foto"><img src="/_f/rest4-s.jpg" alt="" loading="lazy"></button><button class="gi" data-grande="/_f/rest2.jpg" aria-label="Ampliar foto"><img src="/_f/rest2-s.jpg" alt="" loading="lazy"></button><button class="gi" data-grande="/_f/grill1.jpg" aria-label="Ampliar foto"><img src="/_f/grill1-s.jpg" alt="" loading="lazy"></button></div>
+<dialog class="caja" id="caja"><img alt=""><button aria-label="Cerrar">×</button></dialog>
+<div class="resena" style="margin-top:2.5rem"><div><div class="estrellas"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></div><h3><span lang="es">¿Ya nos conoce? Cuéntelo en Google</span><span lang="en">Know us already? Tell others on Google</span></h3></div>
+<a class="btn p" href="https://www.google.com/maps/search/?api=1&query=La%20Moon%2097%20SW%208th%20St%20Miami%2C%20FL" target="_blank" rel="noopener"><span><span lang="es">Ver y dejar reseñas</span><span lang="en">See and leave reviews</span></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+<section id="contacto" style="padding-top:0"><div class="w donde"><div><span class="eti"><span><span lang="es">Visítenos</span><span lang="en">Visit us</span></span></span>
 <h2><span lang="es">Dónde estamos</span><span lang="en">Where to find us</span></h2>
-<div class="dato"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><a href="https://www.google.com/maps/search/?api=1&query=97%20SW%208th%20St%20Miami%2C%20FL">97 SW 8th St Miami, FL</a></div>
+<div class="dato"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><a href="https://www.google.com/maps/search/?api=1&query=97%20SW%208th%20St%20Miami%2C%20FL" target="_blank" rel="noopener">97 SW 8th St Miami, FL</a></div>
 <div class="dato"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+13058606209">(305) 860-6209</a></div>
 
+<div class="acc"><a class="btn p" href="tel:+13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><span lang="es">Llamar</span><span lang="en">Call</span></span></a><a class="btn wa" href="https://wa.me/13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg>WhatsApp</a></div>
 </div><iframe class="mapa" loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=97%20SW%208th%20St%20Miami%2C%20FL&output=embed"></iframe></div></section>
 <section style="padding-top:0"><div class="w"><div class="cierre">
-<h2><span lang="es">¿Hablamos hoy?</span><span lang="en">Shall we talk today?</span></h2>
-<p><span lang="es">Llámenos o escríbanos por WhatsApp y le atendemos enseguida.</span><span lang="en">Call or text us on WhatsApp and we will help you right away.</span></p>
-<div class="acc"><a class="btn s" href="tel:+13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(305) 860-6209</a><a class="btn wa" href="https://wa.me/13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg>WhatsApp</a></div>
+<h2><span lang="es">¿Tiene hambre? Pida ahora</span><span lang="en">Hungry? Order now</span></h2>
+<p><span lang="es">Llame o escríbanos por WhatsApp y se lo tenemos listo.</span><span lang="en">Call or text us on WhatsApp and we&#x27;ll have it ready.</span></p>
+<div class="acc"><a class="btn blanco" href="tel:+13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(305) 860-6209</a><a class="btn wa" href="https://wa.me/13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg>WhatsApp</a></div>
 </div></div></section>
-<footer><div class="w">© La Moon · Miami</div></footer>
+<footer><div class="w">© La Moon · 97 SW 8th St Miami, FL</div></footer>
+<a class="flota" href="https://wa.me/13058606209?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20informaci%C3%B3n." target="_blank" rel="noopener"><span class="bur"><span><span lang="es">¿Le ayudamos? Escríbanos</span><span lang="en">Need help? Message us</span></span></span><span class="bola"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg></span></a>
 <div class="movil"><a class="btn p" href="tel:+13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><span lang="es">Llamar</span><span lang="en">Call</span></span></a><a class="btn wa" href="https://wa.me/13058606209"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 10c.5 1.5 2 3 3.5 3.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L10 8l1 2z"/></svg>WhatsApp</a></div>
+<script>
+(function(){
+var h=document.querySelector('header');addEventListener('scroll',function(){h.classList.toggle('sombra',scrollY>10)},{passive:true});
+var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!quieto){
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('ver');io.unobserve(x.target)}})},{threshold:.12});
+ document.querySelectorAll('section h2,.card,.razon,.gi,.resena,.dato,.mapa,.cierre,.serv .foto').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+}
+var foto=document.getElementById('fotoserv'),cards=[].slice.call(document.querySelectorAll('.card')),toco=false,n=0;
+function pon(c){if(c.classList.contains('activa'))return;cards.forEach(function(x){x.classList.remove('activa')});c.classList.add('activa');
+ foto.classList.add('cambia');setTimeout(function(){foto.src=c.dataset.foto;foto.classList.remove('cambia')},250)}
+cards.forEach(function(c){new Image().src=c.dataset.foto;['mouseenter','focus'].forEach(function(ev){c.addEventListener(ev,function(){toco=true;pon(c)})})});
+if(!quieto)setInterval(function(){if(toco||!cards.length)return;n=(n+1)%cards.length;pon(cards[n])},3500);
+var caja=document.getElementById('caja');
+document.querySelectorAll('.gi').forEach(function(g){g.addEventListener('click',function(){caja.querySelector('img').src=g.dataset.grande;caja.showModal()})});
+caja.addEventListener('click',function(){caja.close()});
+var fl=document.querySelector('.flota');setTimeout(function(){fl.classList.add('hola');setTimeout(function(){fl.classList.remove('hola')},5000)},4000);
+})();
+</script>
 </body></html>
