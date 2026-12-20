@@ -6,5 +6,6 @@
  "direccion": "Phoenix, AZ",
  "horario": [
   "Mar–Sáb 9:00–19:00 / Tue–Sat 9am–7pm"
- ]
+ ],
+ "estilo": "dividido"
 }

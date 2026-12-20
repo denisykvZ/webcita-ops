@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#3b0a2a">
 <link rel="preload" as="image" href="/_f/hel1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--c:#db2777;--o:#3b0a2a;--l:#fff1f7;--a:#fde047;--r:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -47,8 +47,8 @@ header.sombra{box-shadow:0 8px 30px -12px #0003}
 dialog.caja{border:0;padding:0;background:transparent;max-width:min(92vw,1100px)}dialog.caja::backdrop{background:#000c;backdrop-filter:blur(4px)}
 dialog.caja img{max-height:86vh;border-radius:16px}dialog.caja button{position:absolute;top:.6rem;right:.6rem;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3b0a2af2 0%,#3b0a2ab3 45%,#3b0a2a33 100%),linear-gradient(0deg,#3b0a2acc,transparent 50%)}
-.hero .w{position:relative;width:100%;padding-top:5rem;padding-bottom:4.5rem}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#3b0a2af2 0%,#3b0a2ab3 45%,#3b0a2a33 100%),linear-gradient(0deg,#3b0a2acc,transparent 50%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-top:5rem;padding-bottom:4.5rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .chip{display:inline-flex;align-items:center;gap:.4rem;background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;padding:.35rem .85rem;font-size:.85rem;font-weight:500;backdrop-filter:blur(4px)}
 .chip .ic{width:15px;height:15px;color:var(--a)}
@@ -105,8 +105,19 @@ footer{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}
  .movil{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:.6rem;right:.6rem;bottom:.6rem;z-index:30}
  .movil .btn{box-shadow:0 10px 25px -8px #0008}
 }
+
+body{font-family:Lato,system-ui,sans-serif}h1,h2,.marca,.resena h3{font-family:'Playfair Display',Georgia,serif}
+.btn{border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-size:.88rem}.mono{border-radius:4px}
+.hero{align-items:center;text-align:center}.hero:before{background:linear-gradient(0deg,#3b0a2abf,#3b0a2a99)}
+.hero h1{max-width:none}.hero .lead{margin:0 auto}.hero .chips,.hero .acc{justify-content:center}
+.serv{grid-template-columns:1.1fr .9fr}.serv .foto{order:2;aspect-ratio:1}
+.card{border-left:4px solid var(--c);border-radius:8px}
+.franja{background:var(--o)}.franja .w>div{color:#fff}.franja .ic{background:#ffffff14;color:var(--a);box-shadow:none}
+.tit-c,.eti{letter-spacing:.2em}.galeria{grid-template-columns:1fr 1.4fr 1fr}.galeria .gi{border-radius:8px}
+.cierre{border-radius:10px}.resena{border-radius:10px}
+
 </style></head>
-<body><div class="demo"><div class="w"><span><span lang="es">Vista previa preparada por Webcita para El Paraiso. Fotos y textos de muestra: en la versión final ponemos los suyos.</span><span lang="en">Preview prepared by Webcita for El Paraiso. Sample photos and text: the final version uses yours.</span></span> <a href="mailto:hola@webcita.com?subject=Quiero%20publicar%20la%20web%20de%20El%20Paraiso"><span><span lang="es">Publicarla por $39/mes</span><span lang="en">Publish it for $39/mo</span></span> →</a></div></div>
+<body class="e-centrado"><div class="demo"><div class="w"><span><span lang="es">Vista previa preparada por Webcita para El Paraiso. Fotos y textos de muestra: en la versión final ponemos los suyos.</span><span lang="en">Preview prepared by Webcita for El Paraiso. Sample photos and text: the final version uses yours.</span></span> <a href="mailto:hola@webcita.com?subject=Quiero%20publicar%20la%20web%20de%20El%20Paraiso"><span><span lang="es">Publicarla por $39/mes</span><span lang="en">Publish it for $39/mo</span></span> →</a></div></div>
 <header><div class="w"><a class="marca" href="#"><span class="mono">E</span><span>El Paraiso</span></a>
 <nav><a href="#servicios"><span><span lang="es">Menú</span><span lang="en">Menu</span></span></a><a href="#contacto"><span><span lang="es">Contacto</span><span lang="en">Contact</span></span></a>
 <button class="idioma" onclick="document.body.classList.toggle('en');document.documentElement.lang=document.body.classList.contains('en')?'en':'es'">ES · EN</button>

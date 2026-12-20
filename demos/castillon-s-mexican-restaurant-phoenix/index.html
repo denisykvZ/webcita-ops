@@ -4,12 +4,12 @@
 <title>Castillon&#x27;s Mexican Restaurant | Phoenix</title>
 <meta name="description" content="Cocina mexicana como en casa. Castillon&#x27;s Mexican Restaurant, Phoenix."><meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Castillon&#x27;s Mexican Restaurant"><meta property="og:description" content="Cocina mexicana como en casa"><meta property="og:image" content="/_f/mex1.jpg">
-<meta name="theme-color" content="#2a0f06">
+<meta name="theme-color" content="#0f2417">
 <link rel="preload" as="image" href="/_f/mex1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--c:#c2410c;--o:#2a0f06;--l:#fff7ed;--a:#fbbf24;--r:18px}
+:root{--c:#15803d;--o:#0f2417;--l:#f0fdf4;--a:#facc15;--r:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
 body.en [lang=es],body:not(.en) [lang=en]{display:none}
@@ -47,8 +47,8 @@ header.sombra{box-shadow:0 8px 30px -12px #0003}
 dialog.caja{border:0;padding:0;background:transparent;max-width:min(92vw,1100px)}dialog.caja::backdrop{background:#000c;backdrop-filter:blur(4px)}
 dialog.caja img{max-height:86vh;border-radius:16px}dialog.caja button{position:absolute;top:.6rem;right:.6rem;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2a0f06f2 0%,#2a0f06b3 45%,#2a0f0633 100%),linear-gradient(0deg,#2a0f06cc,transparent 50%)}
-.hero .w{position:relative;width:100%;padding-top:5rem;padding-bottom:4.5rem}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0f2417f2 0%,#0f2417b3 45%,#0f241733 100%),linear-gradient(0deg,#0f2417cc,transparent 50%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-top:5rem;padding-bottom:4.5rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .chip{display:inline-flex;align-items:center;gap:.4rem;background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;padding:.35rem .85rem;font-size:.85rem;font-weight:500;backdrop-filter:blur(4px)}
 .chip .ic{width:15px;height:15px;color:var(--a)}
@@ -88,7 +88,7 @@ h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 1rem;color:var(--o);line-height
 .dato{display:flex;gap:.8rem;align-items:flex-start;margin:1.1rem 0;font-size:1.05rem}.dato .ic{flex:none;width:22px;height:22px;color:var(--c);margin-top:.2rem}
 .dato ul{margin:0;padding:0;list-style:none}
 .cierre{position:relative;overflow:hidden;color:#fff;text-align:center;border-radius:28px;padding:4.5rem 1.5rem;background:var(--o) url("/_f/mex2-s.jpg") center/cover}
-.cierre:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#c2410ce6,#2a0f06f0)}
+.cierre:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#15803de6,#0f2417f0)}
 .cierre>*{position:relative}.cierre h2{color:#fff}.cierre p{opacity:.9;margin:0 auto;max-width:32rem}.cierre .acc{justify-content:center}
 footer{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}
 .movil{display:none}
@@ -100,13 +100,26 @@ footer{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}
 }
 @media(max-width:600px){
  nav .btn{display:none}.cards{grid-template-columns:1fr}
- .hero{min-height:0}.hero .w{padding-top:3.5rem;padding-bottom:3rem}.hero:before{background:linear-gradient(0deg,#2a0f06f5 15%,#2a0f0699)}
+ .hero{min-height:0}.hero .w{padding-top:3.5rem;padding-bottom:3rem}.hero:before{background:linear-gradient(0deg,#0f2417f5 15%,#0f241799)}
  .acc .btn{flex:1}section{padding:3.8rem 0}.resena{padding:1.6rem}
  .movil{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:.6rem;right:.6rem;bottom:.6rem;z-index:30}
  .movil .btn{box-shadow:0 10px 25px -8px #0008}
 }
+
+body{font-family:'DM Sans',system-ui,sans-serif}h1,h2,.marca,.resena h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.025em}
+.btn{border-radius:999px}.mono{border-radius:50%}
+.hero{background:var(--l);color:var(--o);align-items:center;min-height:min(80vh,660px)}.hero:before{display:none}
+.hero .bg{left:52%;right:max(1.25rem,calc((100vw - 1140px)/2));top:2.5rem;bottom:2.5rem;border-radius:32px;box-shadow:0 40px 80px -40px #0008}
+.hero .w>*{max-width:46%}.hero h1{color:var(--o)}.hero .lema{color:var(--c)}.hero .lead{color:#4b5563}
+.hero .chip{background:#fff;border-color:#e5e7eb;color:var(--o)}.hero .chip .ic{color:var(--c)}
+.card{border:0;background:var(--l)}.card.activa,.card:hover{background:#fff}
+.oscuro{background:var(--l);color:var(--o)}.oscuro h2{color:var(--o)}.oscuro .eti{color:var(--c)}
+.razon{background:#fff;border-color:#0000000d}.razon:hover{background:#fff}.razon .ic{color:var(--c)}.razon p{color:#6b7280}
+.galeria{grid-template-columns:1fr 1fr 1fr}.franja{background:#fff}
+@media(max-width:860px){.hero{flex-direction:column;align-items:stretch}.hero .bg{position:relative;inset:auto;display:block;height:260px;margin:1.25rem 1.25rem 0;border-radius:22px}.hero .w>*{max-width:none}.galeria{grid-template-columns:1fr 1fr}}
+
 </style></head>
-<body><div class="demo"><div class="w"><span><span lang="es">Vista previa preparada por Webcita para Castillon&#x27;s Mexican Restaurant. Fotos y textos de muestra: en la versión final ponemos los suyos.</span><span lang="en">Preview prepared by Webcita for Castillon&#x27;s Mexican Restaurant. Sample photos and text: the final version uses yours.</span></span> <a href="mailto:hola@webcita.com?subject=Quiero%20publicar%20la%20web%20de%20Castillon%27s%20Mexican%20Restaurant"><span><span lang="es">Publicarla por $39/mes</span><span lang="en">Publish it for $39/mo</span></span> →</a></div></div>
+<body class="e-dividido"><div class="demo"><div class="w"><span><span lang="es">Vista previa preparada por Webcita para Castillon&#x27;s Mexican Restaurant. Fotos y textos de muestra: en la versión final ponemos los suyos.</span><span lang="en">Preview prepared by Webcita for Castillon&#x27;s Mexican Restaurant. Sample photos and text: the final version uses yours.</span></span> <a href="mailto:hola@webcita.com?subject=Quiero%20publicar%20la%20web%20de%20Castillon%27s%20Mexican%20Restaurant"><span><span lang="es">Publicarla por $39/mes</span><span lang="en">Publish it for $39/mo</span></span> →</a></div></div>
 <header><div class="w"><a class="marca" href="#"><span class="mono">C</span><span>Castillon&#x27;s Mexican Restaurant</span></a>
 <nav><a href="#servicios"><span><span lang="es">Menú</span><span lang="en">Menu</span></span></a><a href="#contacto"><span><span lang="es">Contacto</span><span lang="en">Contact</span></span></a>
 <button class="idioma" onclick="document.body.classList.toggle('en');document.documentElement.lang=document.body.classList.contains('en')?'en':'es'">ES · EN</button>

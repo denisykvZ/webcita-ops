@@ -8,9 +8,9 @@ El perfil necesita al menos: nombre, ciudad, telefono, y sector o tipo. Todo lo 
 fotos, colores) sale del tipo de negocio (webs/tipos.py) si el perfil no lo trae.
 Las fotos se sirven desde `fotos` (por defecto /_f/, que publicar.sh rellena con webs/fotos/).
 """
-import html, json, sys, pathlib, re, urllib.parse
+import html, json, sys, pathlib, re, urllib.parse, zlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from tipos import TIPOS, tipo_de
+from tipos import TIPOS, tipo_de, PALETAS_ALT, ESTILOS
 
 ICONOS = {  # trazos SVG 24x24 sencillos
     "tel": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
@@ -48,6 +48,53 @@ def b(es, en, tag="span", cls=""):
         return f'<{tag}{c}>{e(es)}</{tag}>'
     return f'<{tag}{c}><span lang="es">{e(es)}</span><span lang="en">{e(en)}</span></{tag}>'
 
+FUENTES = {
+ "clasico": "family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700",
+ "dividido": "family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700",
+ "centrado": "family=Playfair+Display:wght@600;700;800&family=Lato:wght@400;700",
+ "audaz": "family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700",
+}
+CSS_ESTILO = {
+ "clasico": "",
+ # Portada partida: texto sobre fondo claro a la izquierda, foto redondeada a la derecha
+ "dividido": """
+body{font-family:'DM Sans',system-ui,sans-serif}h1,h2,.marca,.resena h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.025em}
+.btn{border-radius:999px}.mono{border-radius:50%}
+.hero{background:var(--l);color:var(--o);align-items:center;min-height:min(80vh,660px)}.hero:before{display:none}
+.hero .bg{left:52%;right:max(1.25rem,calc((100vw - 1140px)/2));top:2.5rem;bottom:2.5rem;border-radius:32px;box-shadow:0 40px 80px -40px #0008}
+.hero .w>*{max-width:46%}.hero h1{color:var(--o)}.hero .lema{color:var(--c)}.hero .lead{color:#4b5563}
+.hero .chip{background:#fff;border-color:#e5e7eb;color:var(--o)}.hero .chip .ic{color:var(--c)}
+.card{border:0;background:var(--l)}.card.activa,.card:hover{background:#fff}
+.oscuro{background:var(--l);color:var(--o)}.oscuro h2{color:var(--o)}.oscuro .eti{color:var(--c)}
+.razon{background:#fff;border-color:#0000000d}.razon:hover{background:#fff}.razon .ic{color:var(--c)}.razon p{color:#6b7280}
+.galeria{grid-template-columns:1fr 1fr 1fr}.franja{background:#fff}
+@media(max-width:860px){.hero{flex-direction:column;align-items:stretch}.hero .bg{position:relative;inset:auto;display:block;height:260px;margin:1.25rem 1.25rem 0;border-radius:22px}.hero .w>*{max-width:none}.galeria{grid-template-columns:1fr 1fr}}
+""",
+ # Portada centrada, serif elegante, tarjetas con filete de color
+ "centrado": """
+body{font-family:Lato,system-ui,sans-serif}h1,h2,.marca,.resena h3{font-family:'Playfair Display',Georgia,serif}
+.btn{border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-size:.88rem}.mono{border-radius:4px}
+.hero{align-items:center;text-align:center}.hero:before{background:linear-gradient(0deg,OSCURObf,OSCURO99)}
+.hero h1{max-width:none}.hero .lead{margin:0 auto}.hero .chips,.hero .acc{justify-content:center}
+.serv{grid-template-columns:1.1fr .9fr}.serv .foto{order:2;aspect-ratio:1}
+.card{border-left:4px solid var(--c);border-radius:8px}
+.franja{background:var(--o)}.franja .w>div{color:#fff}.franja .ic{background:#ffffff14;color:var(--a);box-shadow:none}
+.tit-c,.eti{letter-spacing:.2em}.galeria{grid-template-columns:1fr 1.4fr 1fr}.galeria .gi{border-radius:8px}
+.cierre{border-radius:10px}.resena{border-radius:10px}
+""",
+ # Industrial: mayúsculas condensadas, esquinas rectas, más contraste
+ "audaz": """
+h1,h2,.marca,.resena h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:.95}
+.btn{border-radius:4px;text-transform:uppercase;letter-spacing:.05em}.mono{border-radius:4px;transform:rotate(-6deg)}
+.hero:before{background:linear-gradient(90deg,OSCURO 0%,OSCUROcc 50%,OSCURO66 100%)}
+.hero .lema{display:inline-block;background:var(--a);color:#111;padding:.15rem .6rem}
+.card{border-radius:4px;border-top:4px solid var(--c)}.serv .foto{border-radius:4px}.gi{border-radius:4px}
+.eti{display:flex;align-items:center;gap:.6rem}.eti:before{content:"";width:28px;height:3px;background:currentColor}
+.galeria{grid-template-columns:1fr 1fr 1.4fr}.cierre,.resena{border-radius:6px}.mapa{border-radius:6px}
+""",
+}
+
 def completar(p):
     """Rellena el perfil con los textos, servicios y fotos de su tipo de negocio."""
     tipo = p.get("tipo") or tipo_de(p.get("nombre", ""), p.get("sector", ""), p.get("web", ""))
@@ -58,8 +105,15 @@ def completar(p):
     if not q.get("servicios"):
         q["servicios"] = [{"es": a, "en": bb, "desc_es": c, "desc_en": d} for a, bb, c, d in t["servicios"]]
     q.setdefault("razones", t["razones"])
-    q.setdefault("fotos", t["fotos"])
-    q.setdefault("paleta", t["paleta"])
+    # Variedad: dos negocios del mismo tipo no deben parecer la misma web.
+    # Todo sale de un número fijo por negocio (la demo no cambia entre ejecuciones).
+    h = zlib.crc32((q.get("nombre", "") + q.get("ciudad", "")).encode())
+    fs = t["fotos"]; k = h % len(fs)
+    q.setdefault("fotos", fs[k:] + fs[:k])
+    alt = PALETAS_ALT.get(t["paleta"], [t["paleta"]])
+    q.setdefault("paleta", alt[(h // 7) % len(alt)])
+    est = ESTILOS.get(tipo, ["clasico", "dividido", "centrado"])
+    q.setdefault("estilo", est[(h // 53) % len(est)])
     q.setdefault("carta", t.get("carta", False))
     return q
 
@@ -120,7 +174,7 @@ def generar(p, demo=False, fotos="/_f/"):
 <meta name="theme-color" content="{oscuro}">
 <link rel="preload" as="image" href="{grande(f[0])}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?{FUENTES[p['estilo']]}&display=swap" rel="stylesheet">
 <style>
 :root{{--c:{c};--o:{oscuro};--l:{claro};--a:{acento};--r:18px}}
 *{{box-sizing:border-box}}html{{scroll-behavior:smooth}}
@@ -160,8 +214,8 @@ header.sombra{{box-shadow:0 8px 30px -12px #0003}}
 dialog.caja{{border:0;padding:0;background:transparent;max-width:min(92vw,1100px)}}dialog.caja::backdrop{{background:#000c;backdrop-filter:blur(4px)}}
 dialog.caja img{{max-height:86vh;border-radius:16px}}dialog.caja button{{position:absolute;top:.6rem;right:.6rem;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;cursor:pointer}}
 @media(prefers-reduced-motion:reduce){{*,*:before,*:after{{animation:none!important;transition:none!important}}.rv{{opacity:1;transform:none}}}}
-.hero:before{{content:"";position:absolute;inset:0;background:linear-gradient(90deg,{oscuro}f2 0%,{oscuro}b3 45%,{oscuro}33 100%),linear-gradient(0deg,{oscuro}cc,transparent 50%)}}
-.hero .w{{position:relative;width:100%;padding-top:5rem;padding-bottom:4.5rem}}
+.hero:before{{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,{oscuro}f2 0%,{oscuro}b3 45%,{oscuro}33 100%),linear-gradient(0deg,{oscuro}cc,transparent 50%)}}
+.hero .w{{position:relative;z-index:2;width:100%;padding-top:5rem;padding-bottom:4.5rem}}
 .chips{{display:flex;flex-wrap:wrap;gap:.5rem}}
 .chip{{display:inline-flex;align-items:center;gap:.4rem;background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;padding:.35rem .85rem;font-size:.85rem;font-weight:500;backdrop-filter:blur(4px)}}
 .chip .ic{{width:15px;height:15px;color:var(--a)}}
@@ -218,8 +272,9 @@ footer{{color:#6b7280;font-size:.88rem;padding:2.5rem 0 6rem;text-align:center}}
  .movil{{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:.6rem;right:.6rem;bottom:.6rem;z-index:30}}
  .movil .btn{{box-shadow:0 10px 25px -8px #0008}}
 }}
+{CSS_ESTILO[p['estilo']].replace('OSCURO', oscuro)}
 </style></head>
-<body>{barra}
+<body class="e-{p['estilo']}">{barra}
 <header><div class="w"><a class="marca" href="#"><span class="mono">{e(nombre.strip()[:1].upper())}</span><span>{e(nombre)}</span></a>
 <nav><a href="#servicios">{b('Servicios','Services') if not comida else b('Menú','Menu')}</a><a href="#contacto">{b('Contacto','Contact')}</a>
 <button class="idioma" onclick="document.body.classList.toggle('en');document.documentElement.lang=document.body.classList.contains('en')?'en':'es'">ES · EN</button>

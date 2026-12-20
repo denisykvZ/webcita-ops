@@ -49,11 +49,26 @@ h2{font-size:clamp(1.9rem,3.8vw,2.8rem);line-height:1.15;letter-spacing:-.025em;
 .paso{position:relative;padding:1.7rem;border-radius:20px;background:#fff;border:1px solid #eef0f5}
 .paso:before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;font-size:1.1rem}
 .paso h3{margin:1rem 0 .3rem;color:var(--o)}.paso p{margin:0;color:var(--g)}
-.ejemplos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.ej{text-decoration:none;text-align:center}
-.mini{width:100%;aspect-ratio:9/16;max-height:520px;border-radius:28px;background:#0f172a;padding:9px;box-shadow:0 30px 60px -30px #1e1b4b88;overflow:hidden;position:relative}
-.mini iframe{width:390px;height:820px;border:0;border-radius:20px;transform-origin:0 0;pointer-events:none;background:#fff}
-.ej h3{margin:1rem 0 .1rem;color:var(--o)}.ej p{margin:0;color:var(--g);font-size:.95rem}
+.pestanas{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:-1rem 0 2.5rem}
+.pestanas button{font:inherit;font-weight:700;font-size:.95rem;border:1px solid #e5e7eb;background:#fff;color:var(--o);border-radius:999px;padding:.6rem 1.15rem;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.pestanas button:hover{border-color:var(--c);color:var(--c)}
+.pestanas button.on{background:var(--o);border-color:var(--o);color:#fff}
+.pestanas button.on:after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--a);animation:barra 6s linear forwards}
+.escaparate.quieto .pestanas button.on:after{display:none}
+@keyframes barra{from{width:0}to{width:100%}}
+.escena{position:relative;max-width:980px;margin:0 auto;padding:0 0 2.5rem}
+.portatil{position:relative;margin-right:9%}
+.pantalla{background:#0f172a;border-radius:18px 18px 0 0;padding:12px 12px 0;box-shadow:0 50px 90px -40px #1e1b4b99}
+.pantalla .barra{display:flex;gap:6px;padding:0 0 10px 4px}.pantalla .barra i{width:10px;height:10px;border-radius:50%;background:#334155}
+.pantalla .vista{aspect-ratio:16/10;overflow:hidden;border-radius:6px 6px 0 0;background:#fff;position:relative}
+.base{height:16px;background:linear-gradient(#cbd5e1,#94a3b8);border-radius:0 0 18px 18px;margin:0 -4%}
+.movilm{position:absolute;right:0;bottom:0;width:23%;background:#0f172a;border-radius:30px;padding:8px;box-shadow:0 40px 70px -30px #0009}
+.movilm .vista{aspect-ratio:390/844;border-radius:23px;overflow:hidden;background:#fff;position:relative}
+.vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform .8s ease}
+.vista img.on{opacity:1;transform:none}
+.pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 1.5rem;margin-top:1rem;text-align:center}
+.pie h3{margin:0;color:var(--o);font-size:1.2rem}.pie p{margin:0;color:var(--g)}
+.pie .btn{padding:.75rem 1.3rem}
 .precio{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
 .plan{background:linear-gradient(160deg,var(--o),#312e81);color:#fff;border-radius:28px;padding:2.5rem;box-shadow:0 40px 80px -40px #1e1b4bcc}
 .cifra{font-size:4.5rem;font-weight:800;letter-spacing:-.04em;line-height:1}.cifra small{font-size:1.1rem;font-weight:600;opacity:.8;letter-spacing:0}
@@ -72,7 +87,8 @@ details[open] summary:after{content:"–"}details p{color:var(--g);margin:.7rem 
 footer{color:var(--g);font-size:.9rem;padding:2.5rem 0;border-top:1px solid #eef0f5}footer .w{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 @media(max-width:900px){
  nav a:not(.btn){display:none}.hero .w,.precio{grid-template-columns:1fr}.grid3,.pasos,.ejemplos{grid-template-columns:1fr}
- .telefono{width:260px;height:530px;transform:none}.flota{display:none}.mini{max-width:300px;margin:auto}
+ .telefono{width:260px;height:530px;transform:none}.flota{display:none}
+ .portatil{margin-right:14%}.movilm{width:30%;border-radius:22px;padding:5px}.movilm .vista{border-radius:18px}.pestanas{margin-top:-.5rem}
 }
 </style></head><body>
 <header><div class="w"><a class="logo" href="/">web<span>cita</span></a>
@@ -118,12 +134,14 @@ footer{color:var(--g);font-size:.9rem;padding:2.5rem 0;border-top:1px solid #eef
 
 <section id="ejemplos"><div class="w"><div class="tit"><small><span lang="es">Ejemplos</span><span lang="en">Examples</span></small>
 <h2><span lang="es">Así puede quedar la suya</span><span lang="en">Here's how yours could look</span></h2>
-<p><span lang="es">Diseños de ejemplo con negocios ficticios. Toque uno para verlo completo.</span><span lang="en">Sample designs with fictional businesses. Tap one to see it in full.</span></p></div>
-<div class="ejemplos">
-<a class="ej" href="/ejemplos/taqueria/" target="_blank"><div class="mini"><iframe src="/ejemplos/taqueria/" title="Taquería" loading="lazy" tabindex="-1"></iframe></div><h3><span lang="es">Restaurante</span><span lang="en">Restaurant</span></h3><p>Taquería La Esquina · San Antonio</p></a>
-<a class="ej" href="/ejemplos/salon/" target="_blank"><div class="mini"><iframe src="/ejemplos/salon/" title="Salón" loading="lazy" tabindex="-1"></iframe></div><h3><span lang="es">Salón de belleza</span><span lang="en">Beauty salon</span></h3><p>Salón Bella Luna · Phoenix</p></a>
-<a class="ej" href="/ejemplos/techos/" target="_blank"><div class="mini"><iframe src="/ejemplos/techos/" title="Techos" loading="lazy" tabindex="-1"></iframe></div><h3><span lang="es">Construcción</span><span lang="en">Construction</span></h3><p>García Roofing · Houston</p></a>
-</div></div></section>
+<p><span lang="es">Diseños de ejemplo con negocios ficticios. Elija un tipo de negocio para verlo en la computadora y en el celular.</span><span lang="en">Sample designs with fictional businesses. Pick a business type to see it on desktop and mobile.</span></p></div>
+<div class="escaparate" id="escaparate">
+<div class="pestanas" role="tablist"><button type="button" data-i="0" class="on"><span lang="es">Restaurante</span><span lang="en">Restaurant</span></button><button type="button" data-i="1"><span lang="es">Salón de belleza</span><span lang="en">Beauty salon</span></button><button type="button" data-i="2"><span lang="es">Construcción</span><span lang="en">Construction</span></button><button type="button" data-i="3"><span lang="es">Cafetería</span><span lang="en">Coffee shop</span></button></div>
+<div class="escena"><div class="portatil"><div class="pantalla"><div class="barra"><i></i><i></i><i></i></div><div class="vista"><img src="/ejemplos/img/taqueria-pc.webp" alt="Taquería La Esquina · San Antonio" class="on" loading="lazy" width="1200" height="750"><img src="/ejemplos/img/salon-pc.webp" alt="Salón Bella Luna · Phoenix" loading="lazy" width="1200" height="750"><img src="/ejemplos/img/techos-pc.webp" alt="García Roofing · Houston" loading="lazy" width="1200" height="750"><img src="/ejemplos/img/cafe-pc.webp" alt="Café La Paloma · Miami" loading="lazy" width="1200" height="750"></div></div><div class="base"></div></div>
+<div class="movilm"><div class="vista"><img src="/ejemplos/img/taqueria-movil.webp" alt="" class="on" loading="lazy" width="390" height="844"><img src="/ejemplos/img/salon-movil.webp" alt="" loading="lazy" width="390" height="844"><img src="/ejemplos/img/techos-movil.webp" alt="" loading="lazy" width="390" height="844"><img src="/ejemplos/img/cafe-movil.webp" alt="" loading="lazy" width="390" height="844"></div></div></div>
+<div class="pie"><div><h3 id="ej-nombre">Taquería La Esquina · San Antonio</h3><p><span lang="es">Cada negocio tiene su propio diseño, colores y textos.</span><span lang="en">Every business gets its own design, colors and copy.</span></p></div>
+<a class="btn p" id="ej-ver" href="/ejemplos/taqueria/" target="_blank"><span lang="es">Ver ejemplo completo →</span><span lang="en">See full example →</span></a></div>
+</div></div></div></section>
 
 <section id="precio" class="gris"><div class="w precio">
 <div><small style="color:var(--c);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem"><span lang="es">Precio</span><span lang="en">Pricing</span></small>
@@ -168,5 +186,14 @@ footer{color:var(--g);font-size:.9rem;padding:2.5rem 0;border-top:1px solid #eef
 
 <footer><div class="w"><div><b style="color:var(--o)">web<span style="color:var(--a)">cita</span></b> · <span lang="es">Webs para negocios hispanos en EE. UU.</span><span lang="en">Websites for Hispanic businesses in the US</span></div>
 <div><a href="mailto:hola@webcita.com">hola@webcita.com</a> · <a href="/privacidad.html"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a> · © 2026 Webcita</div></div></footer>
-<script>document.querySelectorAll('.pant').forEach(m=>{const f=m.querySelector('iframe');const r=()=>{const k=m.clientWidth/390;f.style.transform='scale('+k+')';f.style.height=(m.clientHeight/k)+'px'};r();addEventListener('resize',r)});document.querySelectorAll('.mini').forEach(m=>{const f=m.querySelector('iframe');const r=()=>{f.style.transform='scale('+((m.clientWidth-18)/390)+')'};r();addEventListener('resize',r)})</script>
+<script>document.querySelectorAll('.pant').forEach(m=>{const f=m.querySelector('iframe');const r=()=>{const k=m.clientWidth/390;f.style.transform='scale('+k+')';f.style.height=(m.clientHeight/k)+'px'};r();addEventListener('resize',r)});</script>
+<script>(function(){var E=document.getElementById('escaparate');if(!E)return;
+var D=[["taqueria","Taquería La Esquina · San Antonio"],["salon","Salón Bella Luna · Phoenix"],["techos","García Roofing · Houston"],["cafe","Café La Paloma · Miami"]];
+var bs=E.querySelectorAll('.pestanas button'),pc=E.querySelectorAll('.portatil img'),mv=E.querySelectorAll('.movilm img'),i=0,t;
+function ir(n){i=n;[bs,pc,mv].forEach(function(l){l.forEach(function(x,j){x.classList.toggle('on',j==n)})});
+ document.getElementById('ej-nombre').textContent=D[n][1];document.getElementById('ej-ver').href='/ejemplos/'+D[n][0]+'/';
+ var b=bs[n];b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
+function auto(){clearInterval(t);t=setInterval(function(){ir((i+1)%D.length)},6000)}
+bs.forEach(function(b,j){b.addEventListener('click',function(){ir(j);clearInterval(t);E.classList.add('quieto')})});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)auto();else E.classList.add('quieto');})();</script>
 </body></html>

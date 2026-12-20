@@ -1,0 +1,17 @@
+{
+ "nombre": "Café La Paloma",
+ "tipo": "cubano",
+ "estilo": "centrado",
+ "ciudad": "Miami, FL",
+ "telefono": "3055550164",
+ "direccion": "Miami, FL",
+ "horario": [
+  "Lun–Sáb 6:30–18:00 / Mon–Sat 6:30am–6pm"
+ ],
+ "fotos": [
+  "cafe1",
+  "cafe3",
+  "pan1",
+  "cafe2"
+ ]
+}
