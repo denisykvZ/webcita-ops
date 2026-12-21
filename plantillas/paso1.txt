@@ -1,7 +1,7 @@
 Asunto: Preparamos una web nueva para {nombre} (puede verla gratis)
 Hola, buenos días:
 
-Vi la página de {nombre} y nos tomamos la libertad de preparar una versión nueva, más moderna, que se ve bien en el celular y está en español e inglés:
+Vimos la página de {nombre} y nos tomamos la libertad de preparar una versión nueva, más moderna, que se ve bien en el celular y está en español e inglés:
 
 {demo}
 
