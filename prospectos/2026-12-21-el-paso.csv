@@ -1,0 +1,3 @@
+fecha,ciudad,sector,nombre,web,email,telefono,direccion,anticuada,motivos,hispano_por,estado,demo
+2026-12-21,El Paso,jardineria,Carpets Texas,http://www.carpetstexas.com/,carpetstexas@gmail.com,+19153010311,2911 Central Ave Ste.B El Paso US-TX,70,sin HTTPS; no adaptada a móvil; sin botón de llamada,texto,demo,https://demos.webcita.com/carpets-texas-el-paso/
+2026-12-21,El Paso,restaurante,Mercado Mayapan,https://lamujerobrera.wordpress.com/,rubiorozco@mujerobrera.org,+19153094328,2101 Myrtle Ave El Paso US-TX,40,no adaptada a móvil; sin botón de llamada; descartado: la web es de otro negocio,nombre,descartado,
