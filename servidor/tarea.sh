@@ -22,7 +22,10 @@ case "$1" in
     done | xargs -P 2 -I{} bash -c 'c="${1%%|*}"; s="${1##*|}"; timeout 40m '"$PY"' scripts/prospectar.py --ciudad "$c" --limite 300 --analizar 2500 --candidatos /tmp/candidatos.csv --salida "prospectos/'"$hoy"'-$s.csv"' _ {}
     $PY scripts/generar_demos.py prospectos/$hoy-*.csv || true
     guardar "Prospectos $hoy"; desplegar ;;
-  enviar) git pull -q --rebase; $PY scripts/enviar.py && guardar "Envíos $hoy" ;;
+  enviar)
+    # El resumen de cada ejecución queda en registro/envios-log/ para poder revisarlo desde GitHub
+    git pull -q --rebase; mkdir -p registro/envios-log
+    $PY scripts/enviar.py 2>&1 | tee "registro/envios-log/$hoy.txt"; guardar "Envíos $hoy" ;;
   desplegar) git pull -q --rebase; desplegar ;;
   comprobar)
     for u in https://webcita.com https://demos.webcita.com/; do echo "$u $(curl -s -o /dev/null -w '%{http_code}' -L -m 20 $u)"; done ;;
