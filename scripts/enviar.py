@@ -36,6 +36,45 @@ def email_fiable(p):
     dominio = e.split("@")[1]
     return dominio in GRATIS or base(dominio) == base(urllib.parse.urlparse(p.get("web", "")).hostname)
 
+RETRASO = re.compile(r"\b(delay(ed)?|warning|retras\w*|aviso de demora)\b", re.I)
+
+def rebotados(msg, cuerpo, contactados):
+    """Direcciones con rebote definitivo en un aviso del servidor de correo. Los avisos de retraso no cuentan:
+    el servidor sigue reintentando y puede acabar entregando."""
+    fallidas = set()
+    for part in msg.walk():
+        if part.get_content_type() == "message/delivery-status":
+            # Bloques por destinatario: Final-Recipient: rfc822; x@y.com / Action: failed|delayed|delivered
+            texto = "\n".join(str(h) for h in part.get_payload()) if part.is_multipart() else str(part.get_payload(decode=True) or b"", "utf-8", "replace")
+            for bloque in re.split(r"\n\s*\n", texto):
+                dest = re.search(r"Final-Recipient:\s*[^;]*;\s*<?([^>\s]+)", bloque, re.I)
+                accion = re.search(r"Action:\s*(\w+)", bloque, re.I)
+                if dest and accion and accion.group(1).lower() == "failed": fallidas.add(dest.group(1).lower())
+    for e in msg.get_all("X-Failed-Recipients", []): fallidas.update(x.strip().lower() for x in e.split(","))
+    if not fallidas and not RETRASO.search(str(msg.get("Subject", ""))):
+        # Sin informe estructurado: direcciones contactadas que aparezcan en el texto del aviso de fallo
+        fallidas = {e.lower() for e in re.findall(r"[\w.+-]+@[\w.-]+\.\w+", cuerpo)}
+    return fallidas & contactados
+
+_mx = {}
+def dominio_recibe(dominio):
+    """True si el dominio tiene servidor de correo (MX, o A como respaldo). Consulta DNS por HTTPS a Cloudflare.
+    Si la consulta falla, no se bloquea el envío."""
+    if dominio in GRATIS: return True
+    if dominio not in _mx:
+        def consulta(tipo):
+            url = f"https://cloudflare-dns.com/dns-query?name={urllib.parse.quote(dominio)}&type={tipo}"
+            r = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"accept": "application/dns-json"}), timeout=10))
+            return r.get("Status"), [a for a in r.get("Answer", []) if a.get("type") == {"MX": 15, "A": 1}[tipo]]
+        try:
+            estado, mx = consulta("MX")
+            if estado == 3: _mx[dominio] = False  # NXDOMAIN: el dominio no existe
+            elif mx: _mx[dominio] = any((a.get("data", "").split() or ["."])[-1] != "." for a in mx)  # "0 ." = no acepta correo
+            else: _mx[dominio] = bool(consulta("A")[1])
+        except Exception as e:
+            print(f"[aviso] DNS {dominio}: {e}", file=sys.stderr); _mx[dominio] = True
+    return _mx[dominio]
+
 BAJA = re.compile(r"\b(baja|unsubscribe|remove|stop|no me interesa|not interested|no gracias)\b", re.I)
 
 def cargar(path):
@@ -64,10 +103,11 @@ def leer_bajas(buzones, excl, resp, contactados):
                 cuerpo = ""
                 for part in msg.walk():
                     if part.get_content_type() == "text/plain":
-                        cuerpo = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")[:2000]; break
+                        cuerpo = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")[:5000]; break
                 if "mailer-daemon" in remit or "postmaster" in remit:
-                    for e in re.findall(r"[\w.+-]+@[\w.-]+\.\w+", cuerpo):
-                        if e.lower() in contactados: nuevas.add(e.lower())
+                    r = rebotados(msg, cuerpo, contactados)
+                    if r - excl: print(f"REBOTE: {', '.join(sorted(r - excl))}")
+                    nuevas |= r
                 elif BAJA.search(asunto + " " + cuerpo[:400]):
                     nuevas.add(remit)
                 elif remit in contactados:
@@ -126,6 +166,8 @@ def main():
     for mail, p in prospectos.items():
         if mail in excl or mail in resp: continue
         if mail not in ultimo and not demo_viva(p["demo"]): continue
+        if mail not in ultimo and not a.simular and not dominio_recibe(mail.split("@")[1]):
+            print(f"Sin servidor de correo, se salta: {mail}"); continue
         u = ultimo.get(mail)
         if not u: cola.append((1, p, None))
         elif int(u["paso"]) < 3 and (hoy - dt.date.fromisoformat(u["fecha"])).days >= ESPERA[int(u["paso"])]:
