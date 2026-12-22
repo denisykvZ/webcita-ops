@@ -1,0 +1,3 @@
+[aviso] envío a info@carniceriasjimenez.com: Connection unexpectedly closed
+Cuota de hoy: {'equipo@holawebcita.com': 8, 'equipo@tuwebcita.com': 8}
+10 correos enviados; cola restante 89
