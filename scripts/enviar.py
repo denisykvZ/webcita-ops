@@ -156,13 +156,24 @@ def main():
         if a.simular:
             print(f"--- [{usuario}] paso {paso} -> {p['email']}\nAsunto: {asunto}\n{cuerpo}\n")
         else:
-            try:
-                if usuario not in conexiones:
-                    s = smtplib.SMTP_SSL(b["host"], int(b.get("puerto", 465)), context=ssl.create_default_context())
-                    s.login(usuario, b["clave"]); conexiones[usuario] = s
-                conexiones[usuario].send_message(msg)
-            except Exception as e:
-                print(f"[aviso] envío a {p['email']}: {e}", file=sys.stderr); cuota[usuario] = 0; continue
+            enviado = False
+            for intento in (1, 2):
+                # Zoho corta las conexiones inactivas durante las pausas entre envíos: si falla, se reconecta una vez
+                try:
+                    if usuario not in conexiones:
+                        s = smtplib.SMTP_SSL(b["host"], int(b.get("puerto", 465)), context=ssl.create_default_context())
+                        s.login(usuario, b["clave"]); conexiones[usuario] = s
+                    conexiones[usuario].send_message(msg); enviado = True; break
+                except smtplib.SMTPRecipientsRefused as e:
+                    print(f"[aviso] destinatario rechazado {p['email']}: {e}", file=sys.stderr); enviado = None; break
+                except (smtplib.SMTPServerDisconnected, ConnectionError, OSError) as e:
+                    conexiones.pop(usuario, None)
+                    if intento == 2: print(f"[aviso] envío a {p['email']}: {e}", file=sys.stderr)
+                except Exception as e:
+                    print(f"[aviso] envío a {p['email']}: {e}", file=sys.stderr); break
+            if enviado is None: continue  # dirección inválida: se salta sin cortar el buzón
+            if not enviado:
+                cuota[usuario] = 0; continue
             time.sleep(random.uniform(45, 120))
         cuota[usuario] -= 1
         nuevos.append({"email": p["email"].lower(), "nombre": p["nombre"], "demo": p["demo"], "buzon": usuario,
