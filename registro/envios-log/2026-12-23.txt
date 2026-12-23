@@ -1,0 +1,3 @@
+REBOTE: sales@billjonesautoparts.com
+Cuota de hoy: {'equipo@holawebcita.com': 12, 'equipo@tuwebcita.com': 12}
+24 correos enviados; cola restante 65
