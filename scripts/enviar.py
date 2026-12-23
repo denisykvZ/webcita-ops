@@ -137,6 +137,9 @@ def main():
         print("Faltan BUZONES o DIRECCION_POSTAL: no se envía nada."); return
     if not a.simular and dt.date.today().weekday() >= 5:
         print("Fin de semana: no se envía."); return
+    # Festivos en EE. UU. sin envíos (primeros contactos ni seguimientos; los seguimientos salen el siguiente día laborable)
+    if not a.simular and dt.date.today().strftime("%m-%d") in {"12-24", "12-25", "01-01"}:
+        print("Festivo: no se envía."); return
     if a.simular and not buzones:
         buzones = [{"usuario": "prueba@holawebcita.com", "nombre": "Equipo Webcita"}]
     leer = lambda f: {l.strip().lower() for l in open(f) if l.strip()} if os.path.exists(f) else set()
